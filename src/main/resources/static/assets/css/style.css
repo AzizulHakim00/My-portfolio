@@ -860,3 +860,8 @@ button { color: inherit; }
 .access-research .research-note { font-size: 12px; color: #b6d6cf; }
 .access-research .access-concept-media { height: auto; aspect-ratio: 16/9; }
 @media(max-width: 760px) { .research-project.access-research { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+
+/* Preserve the full landscape composition of the supplied concept artwork. */
+.project-card .project-concept { height: auto; aspect-ratio: 766 / 340; }
+.project-card .project-concept img { object-fit: contain; }
+.access-research .access-concept-media { aspect-ratio: 766 / 340; }

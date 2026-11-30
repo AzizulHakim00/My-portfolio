@@ -25,7 +25,7 @@ The dashboard-style terminal, statistics blocks, capability map, live repository
 - **CreatorOS Studio** — content planning, editing, publishing, and analytics
 - **Ase Naki?** — community utility status reporting
 
-The homepage also includes more projects behind an expandable gallery. Upcoming and active-development projects include AquaMapper, Bangla Voice Bookkeeper, Bangla Handwritten Answer Assessment Assistant, PresenceIQ, CareerPilot AI and CivicLens AI. AgenticSL appears in Learning Modules & Exploration. The research section lists six accepted and three pending conference papers and showcases only the ongoing IEEE Access-targeted MORI manuscript. Newly added project cards and MORI use clearly labeled vector concept illustrations.
+The homepage also includes more projects behind an expandable gallery. Upcoming and active-development projects include AquaMapper, Bangla Voice Bookkeeper, Bangla Handwritten Answer Assessment Assistant, PresenceIQ, CareerPilot AI and CivicLens AI. AgenticSL appears in Learning Modules & Exploration. The research section lists six accepted and three pending conference papers and showcases only the ongoing IEEE Access-targeted MORI manuscript. Newly added project cards and MORI use clearly labeled photographic-style AI concept illustrations.
 
 ## Dedicated project case studies
 

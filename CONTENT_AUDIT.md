@@ -49,3 +49,7 @@ Added active development cards for AquaMapper, Bangla Voice Bookkeeper, Bangla H
 ## 1 December 2026 refresh
 
 Updated CGPA to 3.89/4.00 on the website; moved Thyro-RIFT and the ICICT quantile-state CKD paper (Q-MORI) to Accepted based on the owner’s update, without asserting presentation or publication. The journal showcase retains only the IEEE Access-targeted MORI manuscript in revision. Other research and dataset cards were removed from the homepage (underlying assets retained). Added original concept illustrations for the four newly added development projects, AgenticSL and MORI; these are not screenshots or research outputs. Existing CV binaries were not changed.
+
+## Concept art replacement
+
+Replaced the six vector illustrations with individual crops of the owner-supplied AI-generated artwork. Each crop is independently rendered by its SVG viewport and embeds the supplied WebP image. Labels continue to identify conceptual imagery rather than screenshots or experimental evidence.
