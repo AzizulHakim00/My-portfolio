@@ -140,4 +140,4 @@ The research section records author order, venue, and the documented status of e
 - `src/main/resources/static/assets/js/upgrade.js`
 - `src/main/resources/static/assets/js/case-study-data.js`
 - `src/main/resources/static/assets/js/case-study.js`
-Multi-image galleries now advance automatically with pause/play and manual navigation, respect reduced-motion settings, and pause offscreen or during interaction. The upcoming project grid initially shows three cards and can be expanded; filters expose all matching cards.
+Multi-image project cards rotate automatically every 3–3.5 seconds without clicking or hovering restrictions; a compact pause/play control remains. Quick view and case-study pages also rotate automatically, with optional manual navigation. Offscreen cards do not advance, and reduced-motion preferences are respected. The upcoming project grid initially shows three cards and can be expanded; filters expose all matching cards.

@@ -57,3 +57,7 @@ Replaced the six vector illustrations with individual crops of the owner-supplie
 ## Research restoration and gallery update
 
 Restored the original BPSO antenna and DhakaStreetPlastic cards and their existing image assets. Journal title matches the supplied v5 manuscript exactly. Upcoming projects initially display three entries. Homepage, quick-view and case-study multi-image galleries include autoplay and pause/play controls; single-image cards remain static.
+
+## Automatic project previews
+
+Removed manual arrows from multi-image card previews and eliminated hover/focus pausing. Slides are eagerly loaded on demand before becoming active. Visible previews advance continuously every 3–3.5 seconds, with a compact explicit pause/play control. Quick view and case-study galleries retain optional manual controls but no longer stop on hover.

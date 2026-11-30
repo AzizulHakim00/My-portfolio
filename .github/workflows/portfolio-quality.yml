@@ -41,6 +41,9 @@ jobs:
           node --check src/main/resources/static/assets/js/case-study-data.js
           node --check src/main/resources/static/assets/js/case-study.js
 
+      - name: Test automatic image gallery behavior
+        run: node scripts/test-gallery-autoplay.cjs
+
       - name: Run Spring Boot tests
         id: gradle
         continue-on-error: true

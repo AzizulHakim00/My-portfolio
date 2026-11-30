@@ -872,3 +872,11 @@ button { color: inherit; }
 .gallery-controls .gallery-play-toggle { font-size: 13px; font-weight: 800; }
 .gallery-controls button:focus-visible { outline: 2px solid #b6ffe4; outline-offset: 2px; }
 @media(prefers-reduced-motion: reduce) { .project-gallery > img, .research-gallery > img { transition: none !important; } }
+
+/* Automatic project previews: compact status and an explicit accessible pause control. */
+.gallery-autoplay .gallery-controls { gap: 5px; padding: 3px 5px; right: 9px; bottom: 9px; background: rgba(6,23,19,.72); border-radius: 20px; }
+.gallery-autoplay .gallery-controls b { min-width: 32px; font-size: 10px; }
+.gallery-autoplay .gallery-controls .gallery-play-toggle { width: 24px; height: 24px; font-size: 12px; }
+.gallery-autoplay > img { transition: opacity .65s ease, transform .9s ease; }
+.gallery-autoplay > img.active { z-index: 1; }
+@media(prefers-reduced-motion: reduce) { .gallery-autoplay > img { transition: none !important; } }

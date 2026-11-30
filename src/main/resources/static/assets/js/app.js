@@ -158,68 +158,105 @@
     upcomingButton.addEventListener("click", () => { showUpcoming = !showUpcoming; updateProjects(); });
     updateProjects();
 
+    // Automatic galleries: no hover/focus dependency; only explicit pause or invisibility.
     document.querySelectorAll("[data-gallery]").forEach((gallery, galleryIndex) => {
         const slides = [...gallery.querySelectorAll(":scope > img")];
-        const counter = gallery.querySelector(".gallery-controls b");
-        const previous = gallery.querySelector("[data-prev]");
-        const next = gallery.querySelector("[data-next]");
         if (slides.length < 2) return;
-
         const controls = gallery.querySelector(".gallery-controls");
+        const counter = controls?.querySelector("b");
         const toggle = document.createElement("button");
         toggle.type = "button";
         toggle.className = "gallery-play-toggle";
+        gallery.classList.add("gallery-autoplay");
+        // The card is an automatic visual preview; manual browsing remains in Quick view.
+        controls?.querySelectorAll("[data-prev], [data-next]").forEach(button => button.remove());
+        controls?.append(toggle);
         let paused = reducedMotion;
-        let hovered = false;
-        let focused = false;
-        let visible = false;
+        let activeIndex = Math.max(0, slides.findIndex(slide => slide.classList.contains("active")));
+        let pending = false;
+        let nextIndex = (activeIndex + 1) % slides.length;
         let timer;
-        let request = 0;
+        const failed = new Set();
+        const interval = 3000 + (galleryIndex % 3) * 250;
         const refreshToggle = () => {
             toggle.textContent = paused ? "▶" : "Ⅱ";
             toggle.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
             toggle.title = paused ? "Play slideshow" : "Pause slideshow";
-            if (counter) counter.setAttribute("aria-live", paused ? "polite" : "off");
+            if (counter) counter.setAttribute("aria-live", "off");
         };
-        controls?.append(toggle);
-        refreshToggle();
-        let activeIndex = Math.max(0, slides.findIndex((slide) => slide.classList.contains("active")));
-        const show = (requestedIndex) => {
-            const index = (requestedIndex + slides.length) % slides.length;
-            const slide = slides[index];
-            const token = ++request;
+        const load = slide => {
+            // Native lazy-loading of overlapping invisible slides can otherwise block decode.
+            slide.loading = "eager";
             if (slide.dataset.src && !slide.hasAttribute("src")) slide.src = slide.dataset.src;
-            const activate = () => {
-                if (token !== request) return;
-                activeIndex = index;
-                slides.forEach((item, i) => {
-                    item.classList.toggle("active", i === activeIndex);
-                    item.setAttribute("aria-hidden", String(i !== activeIndex));
-                });
-                if (counter) counter.textContent = `${activeIndex + 1} / ${slides.length}`;
+        };
+        const activate = index => {
+            activeIndex = index;
+            slides.forEach((slide, i) => {
+                slide.classList.toggle("active", i === index);
+                slide.setAttribute("aria-hidden", String(i !== index));
+            });
+            if (counter) counter.textContent = `${index + 1} / ${slides.length}`;
+            nextIndex = (index + 1) % slides.length;
+        };
+        const inViewport = () => {
+            if (document.hidden || gallery.closest("[hidden]") || document.querySelector(".project-details-modal[open]")) return false;
+            const r = gallery.getBoundingClientRect();
+            return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
+        };
+        const preloadNext = () => {
+            if (!paused && inViewport()) load(slides[nextIndex]);
+        };
+        const tick = () => {
+            if (paused || pending || !inViewport()) return;
+            let index = nextIndex;
+            let attempts = 0;
+            while ((index === activeIndex || failed.has(index)) && attempts < slides.length) {
+                index = (index + 1) % slides.length;
+                attempts++;
+            }
+            if (index === activeIndex || failed.has(index)) return;
+            const slide = slides[index];
+            load(slide);
+            if (slide.complete && slide.naturalWidth > 0) {
+                activate(index);
+                preloadNext();
+                return;
+            }
+            // Wait for the actual image; never fade to a blank frame.
+            pending = true;
+            let timeout;
+            const finish = ok => {
+                window.clearTimeout(timeout);
+                slide.removeEventListener("load", onLoad);
+                slide.removeEventListener("error", onError);
+                pending = false;
+                if (ok && !paused && inViewport()) { activate(index); preloadNext(); }
+                else if (!ok) { failed.add(index); nextIndex = (index + 1) % slides.length; }
             };
-            if (slide.complete && slide.naturalWidth) activate();
-            else slide.decode().then(activate).catch(() => {});
+            const onLoad = () => finish(slide.naturalWidth > 0);
+            const onError = () => finish(false);
+            slide.addEventListener("load", onLoad, { once: true });
+            slide.addEventListener("error", onError, { once: true });
+            timeout = window.setTimeout(onError, 12000);
+            if (slide.complete) finish(slide.naturalWidth > 0);
         };
-        const schedule = () => {
-            window.clearTimeout(timer);
-            if (paused || hovered || focused || !visible || document.hidden || gallery.closest("[hidden]") || document.querySelector(".project-details-modal[open]")) return;
-            timer = window.setTimeout(() => { show(activeIndex + 1); schedule(); }, 4200 + (galleryIndex % 3) * 450);
+        const restart = () => {
+            window.clearInterval(timer);
+            refreshToggle();
+            if (!paused) {
+                preloadNext();
+                timer = window.setInterval(tick, interval);
+            }
         };
-        previous?.addEventListener("click", () => { show(activeIndex - 1); schedule(); });
-        next?.addEventListener("click", () => { show(activeIndex + 1); schedule(); });
-        toggle.addEventListener("click", () => { paused = !paused; refreshToggle(); schedule(); });
-        gallery.addEventListener("pointerenter", () => { hovered = true; schedule(); });
-        gallery.addEventListener("pointerleave", () => { hovered = false; schedule(); });
-        gallery.addEventListener("focusin", () => { focused = true; schedule(); });
-        gallery.addEventListener("focusout", event => { focused = gallery.contains(event.relatedTarget); schedule(); });
-        document.addEventListener("visibilitychange", schedule);
-        document.addEventListener("portfolio-gallery-refresh", schedule);
-        if ("IntersectionObserver" in window) {
-            new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }, { threshold: 0.15 }).observe(gallery);
-        } else { visible = true; schedule(); }
-        show(activeIndex);
-
+        toggle.addEventListener("click", () => { paused = !paused; restart(); });
+        // An interval checks real visibility, even after filters, scrolling, or a modal closes.
+        document.addEventListener("portfolio-gallery-refresh", preloadNext);
+        document.addEventListener("visibilitychange", preloadNext);
+        if ("IntersectionObserver" in window) new IntersectionObserver(entries => {
+            if (entries.some(entry => entry.isIntersecting)) preloadNext();
+        }).observe(gallery);
+        activate(activeIndex);
+        restart();
     });
 
     const papers = [...document.querySelectorAll("[data-paper-status]")];

@@ -82,16 +82,10 @@
     window.clearTimeout(timer);
     toggle.textContent = paused ? "▶" : "Ⅱ";
     toggle.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
-    if (paused || !visible || document.hidden || data.images.length < 2 || stageRegion.matches(":hover") || gallery.matches(":hover") || stageRegion.contains(document.activeElement) || gallery.contains(document.activeElement)) return;
-    timer = window.setTimeout(() => { show(imageIndex + 1); schedule(); }, 4500);
+    if (paused || !visible || document.hidden || data.images.length < 2) return;
+    timer = window.setTimeout(() => { show(imageIndex + 1); schedule(); }, 3000);
   };
   toggle.addEventListener("click", () => { paused = !paused; schedule(); });
-  for (const region of [stageRegion, gallery]) {
-    region.addEventListener("pointerenter", schedule);
-    region.addEventListener("pointerleave", schedule);
-    region.addEventListener("focusin", schedule);
-    region.addEventListener("focusout", () => window.setTimeout(schedule, 0));
-  }
   document.addEventListener("visibilitychange", schedule);
   if ("IntersectionObserver" in window) new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }, { threshold: .15 }).observe(stageRegion);
   else { visible = true; schedule(); }

@@ -19,7 +19,7 @@
   addStyle("/assets/css/upgrade.css?v=20261116-portfolio");
   addScript("/assets/js/upgrade.js?v=20261116-portfolio");
 
-  addStyle("/assets/css/project-details.css?v=20261201-gallery");
+  addStyle("/assets/css/project-details.css?v=20261201-autoplay");
 
   const cards = [...document.querySelectorAll(".project-card[data-category]")];
   const modal = document.createElement("dialog");
@@ -48,14 +48,10 @@
     play.hidden = images.length < 2;
     play.textContent = paused ? "▶" : "Ⅱ";
     play.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
-    if (!modal.open || paused || images.length < 2 || document.hidden || visual.matches(":hover") || visual.contains(document.activeElement)) return;
-    timer = window.setTimeout(() => { show(imageIndex + 1); schedule(); }, 4500);
+    if (!modal.open || paused || images.length < 2 || document.hidden) return;
+    timer = window.setTimeout(() => { show(imageIndex + 1); schedule(); }, 3000);
   };
   play.addEventListener("click", () => { paused = !paused; schedule(); });
-  visual.addEventListener("pointerenter", schedule);
-  visual.addEventListener("pointerleave", schedule);
-  visual.addEventListener("focusin", schedule);
-  visual.addEventListener("focusout", () => window.setTimeout(schedule, 0));
   document.addEventListener("visibilitychange", schedule);
 
   const highlights = {
