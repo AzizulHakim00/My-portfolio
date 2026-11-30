@@ -10,10 +10,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/style.css?v=emerald-1" th:href="@{/assets/css/style.css(v='emerald-1')}">
+    <link rel="stylesheet" href="/assets/css/style.css?v=emerald-20261201" th:href="@{/assets/css/style.css(v='emerald-20261201')}">
     <script defer src="/assets/js/app.js?v=smooth-1" th:src="@{/assets/js/app.js(v='smooth-1')}"></script>
-    <script defer src="/assets/js/project-details.js?v=20261130-work"></script>
-    <script defer src="/assets/js/portfolio-chat.js?v=20261130-work"></script>
+    <script defer src="/assets/js/project-details.js?v=20261201-work"></script>
+    <script defer src="/assets/js/portfolio-chat.js?v=20261201-work"></script>
     <link rel="stylesheet" href="/assets/css/aho-intro.css?v=smooth-1" th:href="@{/assets/css/aho-intro.css(v='smooth-1')}">
     <script type="module" src="/assets/js/aho-intro.js?v=smooth-1" th:src="@{/assets/js/aho-intro.js(v='smooth-1')}"></script>
 </head>
@@ -60,7 +60,7 @@
                 <p class="status-line"><span></span> CSE STUDENT · SOUTHEAST UNIVERSITY</p>
                 <h1>Hi, I&apos;m <em>Azizul</em><br>Hakim Omor.</h1>
                 <p class="typing-line">I build <span id="typing-text">explainable AI systems</span><i></i></p>
-                <p class="hero-summary">I am a CSE undergraduate at Southeast University (11th semester, CGPA 3.88/4.00), developing full-stack and embedded systems while researching reliable clinical AI, computer vision and microwave sensing.</p>
+                <p class="hero-summary">I am a CSE undergraduate at Southeast University (11th semester, CGPA 3.89/4.00), developing full-stack and embedded systems while researching reliable clinical AI, computer vision and microwave sensing.</p>
                 <div class="hero-actions">
                     <a class="button button-primary magnetic" href="#projects">Explore my work <span>↓</span></a>
                     <a class="button button-ghost magnetic" href="/assets/downloads/Azizul_Hakim_Omor_CV_2026.pdf" target="_blank" rel="noreferrer">Download CV <span>↗</span></a>
@@ -97,7 +97,7 @@
             </div>
             <div class="about-layout">
                 <div class="about-story reveal">
-                    <p class="lead">I am in the 11th semester of my B.Sc. in Computer Science and Engineering at Southeast University, with a CGPA of 3.88 out of 4.00.</p>
+                    <p class="lead">I am in the 11th semester of my B.Sc. in Computer Science and Engineering at Southeast University, with a CGPA of 3.89 out of 4.00.</p>
                     <p>My current work spans Bangla OCR-assisted assessment, voice-assisted bookkeeping, uncertainty-aware presence observation and robotic water-quality monitoring. I explore agentic AI through a structured learning platform and investigate missingness, calibration, cross-cohort validation and pixelated antenna optimization in my research.</p>
                     <a class="text-link" href="#research">See research and conference papers <span>↗</span></a>
                 </div>
@@ -162,7 +162,7 @@
         <div class="shell">
             <div class="section-heading reveal"><p class="eyebrow"><span>03</span> EDUCATION</p><h2>Learning through foundations, projects and <em>research practice.</em></h2></div>
             <div class="education-timeline">
-                <article class="education-item reveal"><div class="timeline-dot"></div><span class="education-year">2023 — PRESENT</span><div><h3>B.Sc. in Computer Science &amp; Engineering</h3><p>Southeast University · Dhaka, Bangladesh</p><p>CGPA <strong>3.88 / 4.00</strong></p></div><small>11TH SEMESTER</small></article>
+                <article class="education-item reveal"><div class="timeline-dot"></div><span class="education-year">2023 — PRESENT</span><div><h3>B.Sc. in Computer Science &amp; Engineering</h3><p>Southeast University · Dhaka, Bangladesh</p><p>CGPA <strong>3.89 / 4.00</strong></p></div><small>11TH SEMESTER</small></article>
                 <article class="education-item reveal"><div class="timeline-dot"></div><span class="education-year">2021</span><div><h3>Higher Secondary Certificate · Science</h3><p>Dhaka City College</p></div><small>COMPLETED</small></article>
                 <article class="education-item reveal"><div class="timeline-dot"></div><span class="education-year">COMPLETED</span><div><h3>Secondary School Certificate · Science</h3><p>Bozra M.L. High School</p></div><small>COMPLETED</small></article>
             </div>
@@ -267,15 +267,19 @@
             <h3 class="project-group-title" id="upcoming-projects-title">Upcoming Projects &amp; Active Development</h3>
             <div class="projects-grid upcoming-grid" aria-labelledby="upcoming-projects-title" data-project-grid>
                 <article class="project-card reveal" id="aqumapping" data-category="iot" data-project-stage="upcoming" data-project-slug="aqumapping" aria-labelledby="aqumapping-title">
+                    <figure class="project-concept"><img src="/assets/images/concepts/aqumapping.svg" alt="Sensor boat and water quality map concept illustration" width="960" height="540" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
                     <div class="project-body"><p class="project-type">ROBOTICS · WATER QUALITY · IN DEVELOPMENT</p><h3 id="aqumapping-title">AquaMapper</h3><p>Developing a robotic boat and browser dashboard for grid-based water sampling. Local simulation and sample-data maps precede physical sensor integration.</p><ul><li>ESP32</li><li>Python</li><li>pH</li><li>Turbidity</li><li>GPS</li></ul><div class="project-links"><a href="https://github.com/AzizulHakim00/AquaMapping" target="_blank" rel="noreferrer">Repository (setup pending) ↗</a></div></div>
                 </article>
                 <article class="project-card reveal" id="bangla-bookkeeper" data-category="web" data-project-stage="upcoming" data-project-slug="bangla-bookkeeper" aria-labelledby="bangla-bookkeeper-title">
+                    <figure class="project-concept"><img src="/assets/images/concepts/bangla-bookkeeper.svg" alt="Voice input and retail transaction ledger concept illustration" width="960" height="540" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
                     <div class="project-body"><p class="project-type">BANGLA SPEECH · RETAIL FINANCE · DRAFT</p><h3 id="bangla-bookkeeper-title">Bangla Voice Bookkeeper</h3><p>Building a Bangla voice-assisted ledger for shop sales and expenses. The current prototype uses browser speech input and an in-memory transaction store.</p><ul><li>Spring Boot</li><li>Thymeleaf</li><li>Java</li><li>Web Speech API</li></ul><div class="project-links"><a href="https://github.com/AzizulHakim00/BanglaBookKepper" target="_blank" rel="noreferrer">GitHub ↗</a></div></div>
                 </article>
                 <article class="project-card reveal" id="bangla-assessment" data-category="ai" data-project-stage="upcoming" data-project-slug="bangla-assessment" aria-labelledby="bangla-assessment-title">
+                    <figure class="project-concept"><img src="/assets/images/concepts/bangla-assessment.svg" alt="Handwritten document, OCR and human review concept illustration" width="960" height="540" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
                     <div class="project-body"><p class="project-type">EDUCATIONAL AI · OCR · IN DEVELOPMENT</p><h3 id="bangla-assessment-title">Bangla Handwritten Answer Assessment Assistant</h3><p>Developing a role-based assessment prototype for handwritten Bangla answers, with script upload, OCR-assisted review, rubric scoring and independent moderation.</p><ul><li>Spring Boot</li><li>MongoDB</li><li>Tesseract</li><li>Docker</li></ul><div class="project-links"><a href="https://github.com/AzizulHakim00/Bangla-Handwritten-Answer-Assessment-Assistant" target="_blank" rel="noreferrer">GitHub ↗</a></div></div>
                 </article>
                 <article class="project-card reveal" id="presenceiq" data-category="ai" data-project-stage="upcoming" data-project-slug="presenceiq" aria-labelledby="presenceiq-title">
+                    <figure class="project-concept"><img src="/assets/images/concepts/presenceiq.svg" alt="Classroom observation and human-reviewed presence evidence concept illustration" width="960" height="540" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
                     <div class="project-body"><p class="project-type">COMPUTER VISION · ATTENDANCE EVIDENCE · DEVELOPMENT MVP</p><h3 id="presenceiq-title">PresenceIQ</h3><p>Building an uncertainty-aware classroom and workplace observation platform using person detection, temporal tracking, human review and auditable session reports.</p><ul><li>YOLO11n</li><li>ByteTrack</li><li>React</li><li>Spring Boot</li><li>MongoDB</li><li>FastAPI</li></ul><div class="project-links"><a href="https://github.com/AzizulHakim00/PresenceIQ" target="_blank" rel="noreferrer">GitHub ↗</a></div></div>
                 </article>
                 <article class="project-card reveal" data-category="ai" data-project-stage="upcoming" data-project-slug="careerpilot-ai">
@@ -296,6 +300,7 @@
             <div class="section-heading reveal"><h2>Learning <em>modules &amp; exploration.</em></h2></div>
             <div class="projects-grid learning-grid">
                 <article class="project-card reveal" id="agenticsl" data-category="learning" aria-labelledby="agenticsl-title">
+                    <figure class="project-concept"><img src="/assets/images/concepts/agenticsl.svg" alt="Agent architecture and interactive learning modules concept illustration" width="960" height="540" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
                     <div class="project-body"><p class="project-type">AGENTIC AI · LEARNING HUB · ACTIVE DEVELOPMENT</p><h3 id="agenticsl-title">AgenticSL — Agentic AI Learning Hub</h3><p>Developing and exploring a self-paced agentic AI learning platform with 120 sessions across 16 modules, interactive visual lectures, quizzes and GitHub-reviewed coding tasks.</p><ul><li>Spring Boot</li><li>MongoDB</li><li>Python</li><li>RAG</li><li>MCP</li><li>Agent evaluation</li></ul><div class="project-links"><a href="https://github.com/AzizulHakim00/AgenticSL" target="_blank" rel="noreferrer">GitHub ↗</a></div></div>
                 </article>
                 <article class="project-card reveal" id="learning-cpu-scheduler" data-category="learning" aria-labelledby="cpu-scheduler-title">
@@ -317,11 +322,11 @@
                 <p class="eyebrow"><span>05</span> RESEARCH</p>
                 <h2>Conference papers and <em>research projects.</em></h2>
             </div>
-            <p class="research-focus-copy">My research covers explainable clinical AI, model reliability across datasets, computer vision and microwave sensing. Conference decisions and ongoing experimental studies are listed separately.</p>
+            <p class="research-focus-copy">Conference papers are organized by decision status. My current IEEE Access-targeted manuscript is showcased separately as work in revision, not as a published or accepted journal article.</p>
             <div class="portfolio-paper-stats" aria-label="Conference paper counts">
                 <span><strong data-paper-count="all">9</strong> conference papers</span>
-                <span><strong data-paper-count="accepted">4</strong> accepted</span>
-                <span><strong data-paper-count="pending">5</strong> pending decision</span>
+                <span><strong data-paper-count="accepted">6</strong> accepted</span>
+                <span><strong data-paper-count="pending">3</strong> pending decision</span>
             </div>
             <div class="paper-groups">
                 <div class="paper-group" aria-labelledby="papers-accepted">
@@ -374,12 +379,9 @@
                         </div>
                         <a class="paper-cover" href="https://icaic.gyancity.com/" target="_blank" rel="noreferrer" aria-label="IEEE ICAIC 2027 conference website"><img src="/assets/images/research/conferences/icaic.webp" alt="" loading="lazy" decoding="async"></a>
                     </article>
-                </div>
-                <div class="paper-group" aria-labelledby="papers-pending">
-                    <h3 id="papers-pending">Pending decision</h3>
-                    <article class="paper-card" id="thyro-rift" data-paper-status="pending">
+                    <article class="paper-card" id="thyro-rift" data-paper-status="accepted">
                         <div class="paper-content">
-                        <div class="paper-meta"><span class="paper-status">Preliminary screening passed</span><a href="https://www.icict.org/" target="_blank" rel="noreferrer">International Conference on Information and Computer Technologies (ICICT) ↗</a></div>
+                        <div class="paper-meta"><span class="paper-status">Accepted</span><a href="https://www.icict.org/" target="_blank" rel="noreferrer">International Conference on Information and Computer Technologies (ICICT) ↗</a></div>
                         <h4>Thyro-RIFT: A Missingness-Aware and Reliability-Informed Feature Transformer for Structured Thyroid Disease Prediction</h4>
                         <p class="paper-authors">Azizul Hakim Omor, Md. Zubayer Ahmad Shibly, Alamain, Md Masum Billah, and Md. Tarek Habib</p>
                         <details><summary>Paper details</summary>
@@ -389,9 +391,9 @@
                         </div>
                         <a class="paper-cover" href="https://www.icict.org/" target="_blank" rel="noreferrer" aria-label="International Conference on Information and Computer Technologies (ICICT) conference website"><img src="/assets/images/research/conferences/icict.webp" alt="" loading="lazy" decoding="async"></a>
                     </article>
-                    <article class="paper-card" id="ckd-transformer" data-paper-status="pending">
+                    <article class="paper-card" id="ckd-transformer" data-paper-status="accepted">
                         <div class="paper-content">
-                        <div class="paper-meta"><span class="paper-status">Preliminary screening passed</span><a href="https://www.icict.org/" target="_blank" rel="noreferrer">ICICT ↗</a></div>
+                        <div class="paper-meta"><span class="paper-status">Accepted</span><a href="https://www.icict.org/" target="_blank" rel="noreferrer">ICICT ↗</a></div>
                         <h4>An Explainable Transformer Integrating Quantile-State and Missingness-Aware Clinical Representations with Organ-Role Interactions for Chronic Kidney Disease Classification</h4>
                         <p class="paper-authors">Azizul Hakim Omor, Alamain, Md. Zubayer Ahmad Shibly, Rajon Bardhan, Md Masum Billah, and Md. Tarek Habib</p>
                         <details><summary>Paper details</summary>
@@ -401,6 +403,9 @@
                         </div>
                         <a class="paper-cover" href="https://www.icict.org/" target="_blank" rel="noreferrer" aria-label="ICICT conference website"><img src="/assets/images/research/conferences/icict.webp" alt="" loading="lazy" decoding="async"></a>
                     </article>
+                </div>
+                <div class="paper-group" aria-labelledby="papers-pending">
+                    <h3 id="papers-pending">Pending decision</h3>
                     <article class="paper-card" id="sepsis-transportability" data-paper-status="pending">
                         <div class="paper-content">
                         <div class="paper-meta"><span class="paper-status">Preliminary screening passed</span><a href="https://www.icict.org/" target="_blank" rel="noreferrer">ICICT ↗</a></div>
@@ -439,45 +444,21 @@
                     </article>
                 </div>
             </div>
-            <h3 class="other-research-heading">Research projects · Working on</h3>
-            <div class="paper-groups research-projects">
-                <article class="paper-card other-research research-project" id="mori-ckd">
-                    <div class="research-project-copy"><h4>MORI — CKD-Related Clinical Classification</h4><p>Evaluated 20 models across 25 cross-validation folds (500 model–fold evaluations) using NHANES data. Ongoing work investigates missingness, calibration and temporal-cohort robustness; the single-exam outcome is not a diagnosis of persistent or incident CKD. Manuscript under revision, not a publication.</p></div>
-                </article>
-                <article class="paper-card other-research research-project" id="smartclass-vision">
-                    <div class="research-project-copy"><h4>Uncertainty-Aware Classroom Presence Research</h4><p>Trained an initial YOLO11n model on a 607-image subset of AIRC-SMARTCLASS, reaching 92.01% mAP@50 and 62.75% mAP@50–95. Temporal tracking, uncertainty handling and false-presence/absence evaluation are ongoing.</p></div>
-                </article>
-                <article class="paper-card other-research research-project" id="thz-ri-sensor">
-                    <div class="research-project-copy"><h4>Dual-Band Terahertz Refractive Index Sensor</h4><p>Simulated a dual-band refractive-index sensing structure in CST. Initial simulated sensitivities were 277.1 and 625.7 GHz/RIU; optimization and validation are ongoing.</p></div>
-                </article>
-                <article class="paper-card other-research research-project" id="trace-dx">
-                    <div class="research-project-copy"><h4>TRACE-Dx — Trustworthy Small Multimodal Models</h4><p>Exploring harm-aware distillation, uncertainty calibration, evidence sufficiency and abstention for clinical decision support. Experimental protocol and comparative evaluation are in development.</p></div>
-                </article>
-                <article class="paper-card other-research research-project" id="clinical-ai-review">
-                    <div class="research-project-copy"><h4>Clinical AI Literature Review</h4><p>Conducting a structured literature review using PRISMA-style screening, evidence extraction and methodological comparison. Full-text verification and synthesis are ongoing.</p></div>
-                </article>
-                <article class="paper-card other-research research-project" id="pixelated-antenna">
+            <h3 class="other-research-heading" id="working-research">Journal research · Working on</h3>
+            <div class="paper-groups research-projects" aria-labelledby="working-research">
+                <article class="paper-card other-research research-project access-research" id="mori-ckd">
                     <div class="research-project-copy">
-                        <h4>BPSO-Optimized Pixelated Antenna Design for Sub-6 GHz 5G Applications</h4>
-                        <p>Ongoing final-year design project: designed and simulated a 10 × 10 pixelated microstrip antenna in CST Studio Suite. A baseline resonance was observed near 2.224 GHz (S11 = −21.81 dB); Python automation and BPSO optimization are in progress.</p>
+                        <p class="research-work-status">IEEE ACCESS TARGET · MANUSCRIPT UNDER REVISION</p>
+                        <h4>MORI — Missingness-Aware and Reliability-Oriented Clinical Classification</h4>
+                        <p>Investigating robust machine learning for CKD-related classification using NHANES clinical data, with missing-data analysis, calibration and temporal-cohort evaluation. The single-exam outcome does not establish persistent or incident CKD.</p>
+                        <div class="access-metrics" aria-label="Development cross-validation experiment">
+                            <div><strong>20</strong><span>Models evaluated</span></div>
+                            <div><strong>25</strong><span>Validation folds</span></div>
+                            <div><strong>500</strong><span>Model–fold evaluations</span></div>
+                        </div>
+                        <p class="research-note">Development cross-validation figures; manuscript revision and further validation are ongoing. No journal acceptance or publication is claimed.</p>
                     </div>
-                    <figure class="research-project-media">
-                        <img src="/assets/images/research/bpso-methodology.webp" alt="Pixelated antenna workflow showing CST simulation, surrogate training, binary particle swarm optimization, and CST validation" width="1320" height="738" loading="lazy" decoding="async">
-                    </figure>
-                    <div class="paper-links research-project-links"><a href="/assets/images/research/bpso-methodology.webp" target="_blank" rel="noreferrer">View full-size methodology ↗</a></div>
-                </article>
-            </div>
-            <h3 class="other-research-heading">Dataset research</h3>
-            <div class="paper-groups research-projects">
-                <article class="paper-card other-research research-project" id="dhaka-street-plastic">
-                    <div class="research-project-copy">
-                        <h4>DhakaStreetPlastic</h4>
-                        <p>A street image dataset for detecting plastic and polythene litter in Dhaka across four weather and lighting conditions.</p>
-                    </div>
-                    <figure class="research-project-media research-gallery" data-gallery aria-label="DhakaStreetPlastic sample images">
-                        <img class="active" src="/assets/images/research/dhaka-street-plastic/02-sunny.webp" alt="Sunny-day dataset samples" loading="lazy"><img src="/assets/images/research/dhaka-street-plastic/03-cloudy.webp" alt="Cloudy-day dataset samples" loading="lazy"><img src="/assets/images/research/dhaka-street-plastic/04-rainy.webp" alt="Rainy-day dataset samples" loading="lazy"><img src="/assets/images/research/dhaka-street-plastic/05-night.webp" alt="Night-time dataset samples" loading="lazy"><div class="gallery-controls"><button type="button" data-prev aria-label="Previous dataset image">←</button><b>1 / 4</b><button type="button" data-next aria-label="Next dataset image">→</button></div>
-                    </figure>
-                    <div class="paper-links research-project-links"><a href="https://github.com/AzizulHakim00" target="_blank" rel="noreferrer">GitHub profile ↗</a></div>
+                    <figure class="research-project-media access-concept-media"><img src="/assets/images/concepts/mori-ckd.svg" alt="Concept illustration of clinical data, model comparison, missingness and kidney-related classification" width="960" height="540" loading="lazy" decoding="async"><figcaption>Concept illustration · not experimental results</figcaption></figure>
                 </article>
             </div>
         </div>

@@ -58,7 +58,7 @@
 
     const studies = every("#research .other-research").map((card) => ({
         title: textOf(card, "h4, summary"),
-        text: textOf(card, "p"),
+        text: textOf(card, ".research-project-copy p:not(.research-work-status)") || textOf(card, "p"),
         tags: card.id === "pixelated-antenna" ? "BPSO binary particle swarm optimization CST antenna methodology research workflow" : card.id.replace(/-/g, " "),
         links: [siteLink("View research project", "#" + card.id)]
     }));
@@ -191,7 +191,7 @@
                 const list = showPending ? pending : accepted;
                 return answer(list.length + (showPending ? " conference papers are pending decision." : " conference papers have been accepted."), list.map((item) => siteLink(item.title, item.links[0].href)));
             }
-            return answer("Azizul researches explainable clinical AI, model reliability across datasets, and microwave sensing. The portfolio lists " + papers.length + " conference papers, with " + accepted.length + " accepted and " + pending.length + " pending.", [siteLink("Research papers", "#research"), siteLink("BPSO antenna study", "#pixelated-antenna")]);
+            return answer("Azizul researches explainable clinical AI, model reliability across datasets, and microwave sensing. The portfolio lists " + papers.length + " conference papers, with " + accepted.length + " accepted and " + pending.length + " pending.", [siteLink("Research papers", "#research"), siteLink("IEEE Access-targeted MORI manuscript", "#mori-ckd")]);
         }
 
         if (/\b(learning|tutorial|modules?|workshops?)\b/.test(query)) {

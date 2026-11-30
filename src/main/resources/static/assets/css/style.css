@@ -841,3 +841,22 @@ button { color: inherit; }
     .brand-mark { flex-basis: 64px; width: 64px; height: 38px; }
     .brand-copy strong { font-size: 13px; }
 }
+
+/* Concept art is explicitly illustrative, never represented as a real screenshot. */
+.project-card .project-concept { background: #102f36; }
+.project-card .project-concept img { object-fit: cover; }
+.project-concept figcaption, .access-concept-media figcaption {
+    position: absolute; left: 10px; bottom: 10px; z-index: 1; margin: 0;
+    color: #f1fffb; background: rgba(6, 24, 30, .90); border: 1px solid rgba(166, 228, 215, .45);
+    padding: 4px 9px; border-radius: 5px; font-size: 11px; font-weight: 700;
+}
+.research-project.access-research { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); grid-template-rows: auto; gap: 24px; align-items: center; padding: clamp(18px, 2.5vw, 30px); }
+.access-research .research-project-copy h4 { margin: 8px 0 12px; font-size: clamp(21px, 2.2vw, 30px); }
+.research-work-status { color: #a4e5d1 !important; font-size: 11px !important; letter-spacing: .11em; font-weight: 800; }
+.access-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 18px 0 12px; }
+.access-metrics > div { display: grid; gap: 4px; padding: 10px; border: 1px solid rgba(162, 217, 198, .25); border-radius: 8px; }
+.access-metrics strong { color: #bdf5df; font: 700 clamp(23px, 2.4vw, 34px)/1 var(--display); }
+.access-metrics span { color: #c1ded7; font-size: 11px; line-height: 1.4; }
+.access-research .research-note { font-size: 12px; color: #b6d6cf; }
+.access-research .access-concept-media { height: auto; aspect-ratio: 16/9; }
+@media(max-width: 760px) { .research-project.access-research { grid-template-columns: minmax(0, 1fr); gap: 16px; } }

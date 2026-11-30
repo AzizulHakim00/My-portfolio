@@ -19,7 +19,7 @@
   addStyle("/assets/css/upgrade.css?v=20261116-portfolio");
   addScript("/assets/js/upgrade.js?v=20261116-portfolio");
 
-  addStyle("/assets/css/project-details.css?v=20261130-work");
+  addStyle("/assets/css/project-details.css?v=20261201-work");
 
   const cards = [...document.querySelectorAll(".project-card[data-category]")];
   const modal = document.createElement("dialog");
@@ -76,7 +76,7 @@
     if (!images.length) return;
     imageIndex = (requested + images.length) % images.length;
     stage.src = images[imageIndex].src;
-    stage.alt = images[imageIndex].alt || `${modalTitle.textContent} screenshot ${imageIndex + 1}`;
+    stage.alt = images[imageIndex].alt || `${modalTitle.textContent} visual ${imageIndex + 1}`;
     counter.textContent = `${imageIndex + 1} / ${images.length}`;
     previous.hidden = images.length < 2;
     next.hidden = images.length < 2;
@@ -103,7 +103,7 @@
     thumbs.replaceChildren(...images.map((data, index) => {
       const button = document.createElement("button");
       button.type = "button";
-      button.setAttribute("aria-label", `Show screenshot ${index + 1}`);
+      button.setAttribute("aria-label", `Show visual ${index + 1}`);
       const image = document.createElement("img");
       image.src = data.src;
       image.alt = "";

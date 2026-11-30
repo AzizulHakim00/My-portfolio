@@ -45,3 +45,7 @@ This audit records how earlier portfolio-related archives were handled. The Nove
 ## Active work refresh — 30 November 2026
 
 Added active development cards for AquaMapper, Bangla Voice Bookkeeper, Bangla Handwritten Answer Assessment Assistant and PresenceIQ; AgenticSL is in Learning Modules & Exploration. Research project cards distinguish initial experimental findings and ongoing work from conference acceptance. No new manuscripts, screenshots or binary CV downloads were published. AquaMapping is an empty public repository at inspection; the link is labeled setup pending. Existing conference decisions remain unchanged.
+
+## 1 December 2026 refresh
+
+Updated CGPA to 3.89/4.00 on the website; moved Thyro-RIFT and the ICICT quantile-state CKD paper (Q-MORI) to Accepted based on the owner’s update, without asserting presentation or publication. The journal showcase retains only the IEEE Access-targeted MORI manuscript in revision. Other research and dataset cards were removed from the homepage (underlying assets retained). Added original concept illustrations for the four newly added development projects, AgenticSL and MORI; these are not screenshots or research outputs. Existing CV binaries were not changed.
