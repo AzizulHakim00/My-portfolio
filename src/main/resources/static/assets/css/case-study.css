@@ -12,3 +12,6 @@
 @media(max-width:900px){.case-hero-grid,.case-heading,.case-two{grid-template-columns:1fr}.case-hero{padding-top:65px}.case-heading{gap:12px}.case-list{grid-template-columns:1fr}}
 @media(max-width:650px){.case-shell{width:min(100% - 28px,1180px)}.case-header{padding-inline:14px}.case-brand b{display:none}.case-nav a:first-child{display:none}.case-hero h1{font-size:52px}.case-thumbs{grid-template-columns:repeat(2,1fr)}.case-next{grid-template-columns:1fr}.case-section{padding:65px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.case-gallery-controls button[hidden] { display: none !important; }
+.case-gallery-controls button:focus-visible { outline: 2px solid #b6ffe4; outline-offset: 2px; }

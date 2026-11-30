@@ -61,6 +61,7 @@
     imageIndex = (index + data.images.length) % data.images.length;
     stage.src = data.images[imageIndex];
     stage.alt = altFor(imageIndex);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && stage.animate) stage.animate([{opacity:.35},{opacity:1}], {duration:450,easing:"ease-out"});
     document.querySelector('[data-counter]').textContent = `${imageIndex + 1} / ${data.images.length}`;
     [...gallery.children].forEach((button, i) => button.classList.toggle("active", i === imageIndex));
   };
@@ -68,6 +69,33 @@
   document.querySelector('[data-prev]').addEventListener("click", () => show(imageIndex - 1));
   document.querySelector('[data-next-image]').addEventListener("click", () => show(imageIndex + 1));
   show(0);
+  const controls = document.querySelector(".case-gallery-controls");
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  controls.append(toggle);
+  toggle.hidden = data.images.length < 2;
+  let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timer;
+  let visible = false;
+  const stageRegion = document.querySelector(".case-stage");
+  const schedule = () => {
+    window.clearTimeout(timer);
+    toggle.textContent = paused ? "▶" : "Ⅱ";
+    toggle.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+    if (paused || !visible || document.hidden || data.images.length < 2 || stageRegion.matches(":hover") || gallery.matches(":hover") || stageRegion.contains(document.activeElement) || gallery.contains(document.activeElement)) return;
+    timer = window.setTimeout(() => { show(imageIndex + 1); schedule(); }, 4500);
+  };
+  toggle.addEventListener("click", () => { paused = !paused; schedule(); });
+  for (const region of [stageRegion, gallery]) {
+    region.addEventListener("pointerenter", schedule);
+    region.addEventListener("pointerleave", schedule);
+    region.addEventListener("focusin", schedule);
+    region.addEventListener("focusout", () => window.setTimeout(schedule, 0));
+  }
+  document.addEventListener("visibilitychange", schedule);
+  if ("IntersectionObserver" in window) new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }, { threshold: .15 }).observe(stageRegion);
+  else { visible = true; schedule(); }
+  schedule();
 
   const current = order.indexOf(slug);
   const previousSlug = order[(current - 1 + order.length) % order.length];

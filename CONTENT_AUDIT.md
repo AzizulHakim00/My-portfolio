@@ -53,3 +53,7 @@ Updated CGPA to 3.89/4.00 on the website; moved Thyro-RIFT and the ICICT quantil
 ## Concept art replacement
 
 Replaced the six vector illustrations with individual crops of the owner-supplied AI-generated artwork. Each crop is independently rendered by its SVG viewport and embeds the supplied WebP image. Labels continue to identify conceptual imagery rather than screenshots or experimental evidence.
+
+## Research restoration and gallery update
+
+Restored the original BPSO antenna and DhakaStreetPlastic cards and their existing image assets. Journal title matches the supplied v5 manuscript exactly. Upcoming projects initially display three entries. Homepage, quick-view and case-study multi-image galleries include autoplay and pause/play controls; single-image cards remain static.

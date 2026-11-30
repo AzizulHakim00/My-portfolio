@@ -865,3 +865,10 @@ button { color: inherit; }
 .project-card .project-concept { height: auto; aspect-ratio: 766 / 340; }
 .project-card .project-concept img { object-fit: contain; }
 .access-research .access-concept-media { aspect-ratio: 766 / 340; }
+
+/* Collapsed upcoming grid and unobtrusive slideshow controls. */
+.upcoming-more-wrap { display: flex; justify-content: center; margin: 22px 0 0; }
+#upcoming-show-more[hidden] { display: none !important; }
+.gallery-controls .gallery-play-toggle { font-size: 13px; font-weight: 800; }
+.gallery-controls button:focus-visible { outline: 2px solid #b6ffe4; outline-offset: 2px; }
+@media(prefers-reduced-motion: reduce) { .project-gallery > img, .research-gallery > img { transition: none !important; } }

@@ -106,6 +106,10 @@
     const moreCount = countStage("more");
     let category = "all";
     let showMore = false;
+    let showUpcoming = false;
+    const upcomingButton = projectSection.querySelector("#upcoming-show-more");
+    const upcomingCards = projectCards.filter(card => card.dataset.projectStage === "upcoming");
+    const upcomingLimit = 3;
 
     projectSection.querySelector("[data-project-total]").textContent = projectCards.length;
     projectSection.querySelector("[data-project-featured]").textContent = countStage("featured");
@@ -120,7 +124,9 @@
         });
 
         projectCards.forEach((card) => {
-            card.hidden = !overview && card.dataset.category !== category;
+            const matches = overview || card.dataset.category === category;
+            const beyondUpcomingLimit = overview && !showUpcoming && card.dataset.projectStage === "upcoming" && upcomingCards.indexOf(card) >= upcomingLimit;
+            card.hidden = !matches || beyondUpcomingLimit;
         });
         groups.forEach((grid) => {
             const hasResults = Boolean(grid.querySelector(".project-card:not([hidden])"));
@@ -132,8 +138,12 @@
         showMoreButton.hidden = !overview || !moreCount;
         showMoreButton.setAttribute("aria-expanded", String(!additionalProjects.hidden));
         showMoreButton.textContent = showMore ? "Show fewer projects" : "Show " + moreCount + " more projects";
+        upcomingButton.hidden = !overview || upcomingCards.length <= upcomingLimit;
+        upcomingButton.setAttribute("aria-expanded", String(showUpcoming));
+        upcomingButton.textContent = showUpcoming ? "Show fewer upcoming projects" : "Show " + Math.max(0, upcomingCards.length - upcomingLimit) + " more upcoming projects";
         projectStatus.hidden = overview || projectCards.some((card) => !card.hidden);
         projectStatus.textContent = projectStatus.hidden ? "" : "No projects match this category.";
+        document.dispatchEvent(new Event("portfolio-gallery-refresh"));
     };
 
     filters.forEach((button) => button.addEventListener("click", () => {
@@ -145,27 +155,71 @@
         updateProjects();
     });
 
-    document.querySelectorAll("[data-gallery]").forEach((gallery) => {
+    upcomingButton.addEventListener("click", () => { showUpcoming = !showUpcoming; updateProjects(); });
+    updateProjects();
+
+    document.querySelectorAll("[data-gallery]").forEach((gallery, galleryIndex) => {
         const slides = [...gallery.querySelectorAll(":scope > img")];
         const counter = gallery.querySelector(".gallery-controls b");
         const previous = gallery.querySelector("[data-prev]");
         const next = gallery.querySelector("[data-next]");
         if (slides.length < 2) return;
 
+        const controls = gallery.querySelector(".gallery-controls");
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "gallery-play-toggle";
+        let paused = reducedMotion;
+        let hovered = false;
+        let focused = false;
+        let visible = false;
+        let timer;
+        let request = 0;
+        const refreshToggle = () => {
+            toggle.textContent = paused ? "▶" : "Ⅱ";
+            toggle.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+            toggle.title = paused ? "Play slideshow" : "Pause slideshow";
+            if (counter) counter.setAttribute("aria-live", paused ? "polite" : "off");
+        };
+        controls?.append(toggle);
+        refreshToggle();
         let activeIndex = Math.max(0, slides.findIndex((slide) => slide.classList.contains("active")));
         const show = (requestedIndex) => {
-            activeIndex = (requestedIndex + slides.length) % slides.length;
-            const slide = slides[activeIndex];
+            const index = (requestedIndex + slides.length) % slides.length;
+            const slide = slides[index];
+            const token = ++request;
             if (slide.dataset.src && !slide.hasAttribute("src")) slide.src = slide.dataset.src;
-            slides.forEach((slide, index) => {
-                slide.classList.toggle("active", index === activeIndex);
-                slide.setAttribute("aria-hidden", String(index !== activeIndex));
-            });
-            if (counter) counter.textContent = `${activeIndex + 1} / ${slides.length}`;
+            const activate = () => {
+                if (token !== request) return;
+                activeIndex = index;
+                slides.forEach((item, i) => {
+                    item.classList.toggle("active", i === activeIndex);
+                    item.setAttribute("aria-hidden", String(i !== activeIndex));
+                });
+                if (counter) counter.textContent = `${activeIndex + 1} / ${slides.length}`;
+            };
+            if (slide.complete && slide.naturalWidth) activate();
+            else slide.decode().then(activate).catch(() => {});
         };
-        previous?.addEventListener("click", () => show(activeIndex - 1));
-        next?.addEventListener("click", () => show(activeIndex + 1));
+        const schedule = () => {
+            window.clearTimeout(timer);
+            if (paused || hovered || focused || !visible || document.hidden || gallery.closest("[hidden]") || document.querySelector(".project-details-modal[open]")) return;
+            timer = window.setTimeout(() => { show(activeIndex + 1); schedule(); }, 4200 + (galleryIndex % 3) * 450);
+        };
+        previous?.addEventListener("click", () => { show(activeIndex - 1); schedule(); });
+        next?.addEventListener("click", () => { show(activeIndex + 1); schedule(); });
+        toggle.addEventListener("click", () => { paused = !paused; refreshToggle(); schedule(); });
+        gallery.addEventListener("pointerenter", () => { hovered = true; schedule(); });
+        gallery.addEventListener("pointerleave", () => { hovered = false; schedule(); });
+        gallery.addEventListener("focusin", () => { focused = true; schedule(); });
+        gallery.addEventListener("focusout", event => { focused = gallery.contains(event.relatedTarget); schedule(); });
+        document.addEventListener("visibilitychange", schedule);
+        document.addEventListener("portfolio-gallery-refresh", schedule);
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }, { threshold: 0.15 }).observe(gallery);
+        } else { visible = true; schedule(); }
         show(activeIndex);
+
     });
 
     const papers = [...document.querySelectorAll("[data-paper-status]")];

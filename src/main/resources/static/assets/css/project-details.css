@@ -12,3 +12,6 @@
 /* Text-first active projects have no fabricated screenshots. */
 .project-details-text-only .project-details-layout { grid-template-columns: minmax(0, 1fr); }
 .project-details-text-only .project-details-visual { display: none; }
+
+.project-details-gallery-controls button[hidden] { display: none !important; }
+.project-details-gallery-controls button:focus-visible { outline: 2px solid #b6ffe4; outline-offset: 2px; }

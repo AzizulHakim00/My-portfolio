@@ -19,7 +19,7 @@
   addStyle("/assets/css/upgrade.css?v=20261116-portfolio");
   addScript("/assets/js/upgrade.js?v=20261116-portfolio");
 
-  addStyle("/assets/css/project-details.css?v=20261201-work");
+  addStyle("/assets/css/project-details.css?v=20261201-gallery");
 
   const cards = [...document.querySelectorAll(".project-card[data-category]")];
   const modal = document.createElement("dialog");
@@ -37,6 +37,26 @@
   let images = [];
   let imageIndex = 0;
   let returnFocus = null;
+  let timer;
+  let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const visual = q(".project-details-visual");
+  const play = document.createElement("button");
+  play.type = "button";
+  q(".project-details-gallery-controls").append(play);
+  const schedule = () => {
+    window.clearTimeout(timer);
+    play.hidden = images.length < 2;
+    play.textContent = paused ? "▶" : "Ⅱ";
+    play.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+    if (!modal.open || paused || images.length < 2 || document.hidden || visual.matches(":hover") || visual.contains(document.activeElement)) return;
+    timer = window.setTimeout(() => { show(imageIndex + 1); schedule(); }, 4500);
+  };
+  play.addEventListener("click", () => { paused = !paused; schedule(); });
+  visual.addEventListener("pointerenter", schedule);
+  visual.addEventListener("pointerleave", schedule);
+  visual.addEventListener("focusin", schedule);
+  visual.addEventListener("focusout", () => window.setTimeout(schedule, 0));
+  document.addEventListener("visibilitychange", schedule);
 
   const highlights = {
     "AquaMapper": ["Dashboard and three water-quality map outputs tested with sample data","Planned pH, relative turbidity and temperature sensing with GPS tagging","Physical boat, calibration and field validation are pending"],
@@ -77,6 +97,7 @@
     imageIndex = (requested + images.length) % images.length;
     stage.src = images[imageIndex].src;
     stage.alt = images[imageIndex].alt || `${modalTitle.textContent} visual ${imageIndex + 1}`;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && stage.animate) stage.animate([{opacity:.35},{opacity:1}], {duration:450,easing:"ease-out"});
     counter.textContent = `${imageIndex + 1} / ${images.length}`;
     previous.hidden = images.length < 2;
     next.hidden = images.length < 2;
@@ -117,6 +138,8 @@
     modal.showModal();
     document.body.classList.add("project-details-open");
     q(".project-details-close").focus();
+    schedule();
+    document.dispatchEvent(new Event("portfolio-gallery-refresh"));
   };
 
   cards.forEach((card) => {
@@ -140,7 +163,7 @@
 
   previous.addEventListener("click", () => show(imageIndex - 1));
   next.addEventListener("click", () => show(imageIndex + 1));
-  const close = () => { modal.close(); document.body.classList.remove("project-details-open"); returnFocus?.focus(); };
+  const close = () => { window.clearTimeout(timer); modal.close(); document.body.classList.remove("project-details-open"); returnFocus?.focus(); document.dispatchEvent(new Event("portfolio-gallery-refresh")); };
   q(".project-details-close").addEventListener("click", close);
   modal.addEventListener("click", (event) => { if (event.target === modal) close(); });
   modal.addEventListener("cancel", (event) => { event.preventDefault(); close(); });

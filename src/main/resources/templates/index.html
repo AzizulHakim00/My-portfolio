@@ -10,10 +10,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/style.css?v=emerald-20261201-photo" th:href="@{/assets/css/style.css(v='emerald-20261201-photo')}">
-    <script defer src="/assets/js/app.js?v=smooth-1" th:src="@{/assets/js/app.js(v='smooth-1')}"></script>
-    <script defer src="/assets/js/project-details.js?v=20261201-work"></script>
-    <script defer src="/assets/js/portfolio-chat.js?v=20261201-work"></script>
+    <link rel="stylesheet" href="/assets/css/style.css?v=emerald-20261201-gallery" th:href="@{/assets/css/style.css(v='emerald-20261201-gallery')}">
+    <script defer src="/assets/js/app.js?v=gallery-20261201" th:src="@{/assets/js/app.js(v='gallery-20261201')}"></script>
+    <script defer src="/assets/js/project-details.js?v=20261201-gallery"></script>
+    <script defer src="/assets/js/portfolio-chat.js?v=20261201-gallery"></script>
     <link rel="stylesheet" href="/assets/css/aho-intro.css?v=smooth-1" th:href="@{/assets/css/aho-intro.css(v='smooth-1')}">
     <script type="module" src="/assets/js/aho-intro.js?v=smooth-1" th:src="@{/assets/js/aho-intro.js(v='smooth-1')}"></script>
 </head>
@@ -265,7 +265,7 @@
                 </div>
             </div>
             <h3 class="project-group-title" id="upcoming-projects-title">Upcoming Projects &amp; Active Development</h3>
-            <div class="projects-grid upcoming-grid" aria-labelledby="upcoming-projects-title" data-project-grid>
+            <div class="projects-grid upcoming-grid" id="upcoming-projects" aria-labelledby="upcoming-projects-title" data-project-grid>
                 <article class="project-card reveal" id="aqumapping" data-category="iot" data-project-stage="upcoming" data-project-slug="aqumapping" aria-labelledby="aqumapping-title">
                     <figure class="project-concept"><img src="/assets/images/concepts/aqumapping.svg?v=photo-1" alt="Sensor boat and water quality map concept illustration" width="960" height="540" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
                     <div class="project-body"><p class="project-type">ROBOTICS · WATER QUALITY · IN DEVELOPMENT</p><h3 id="aqumapping-title">AquaMapper</h3><p>Developing a robotic boat and browser dashboard for grid-based water sampling. Local simulation and sample-data maps precede physical sensor integration.</p><ul><li>ESP32</li><li>Python</li><li>pH</li><li>Turbidity</li><li>GPS</li></ul><div class="project-links"><a href="https://github.com/AzizulHakim00/AquaMapping" target="_blank" rel="noreferrer">Repository (setup pending) ↗</a></div></div>
@@ -278,19 +278,20 @@
                     <figure class="project-concept"><img src="/assets/images/concepts/bangla-assessment.svg?v=photo-1" alt="Handwritten document, OCR and human review concept illustration" width="960" height="540" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
                     <div class="project-body"><p class="project-type">EDUCATIONAL AI · OCR · IN DEVELOPMENT</p><h3 id="bangla-assessment-title">Bangla Handwritten Answer Assessment Assistant</h3><p>Developing a role-based assessment prototype for handwritten Bangla answers, with script upload, OCR-assisted review, rubric scoring and independent moderation.</p><ul><li>Spring Boot</li><li>MongoDB</li><li>Tesseract</li><li>Docker</li></ul><div class="project-links"><a href="https://github.com/AzizulHakim00/Bangla-Handwritten-Answer-Assessment-Assistant" target="_blank" rel="noreferrer">GitHub ↗</a></div></div>
                 </article>
-                <article class="project-card reveal" id="presenceiq" data-category="ai" data-project-stage="upcoming" data-project-slug="presenceiq" aria-labelledby="presenceiq-title">
+                <article class="project-card reveal" id="presenceiq" data-category="ai" data-project-stage="upcoming" data-project-slug="presenceiq" aria-labelledby="presenceiq-title" hidden>
                     <figure class="project-concept"><img src="/assets/images/concepts/presenceiq.svg?v=photo-1" alt="Classroom observation and human-reviewed presence evidence concept illustration" width="960" height="540" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
                     <div class="project-body"><p class="project-type">COMPUTER VISION · ATTENDANCE EVIDENCE · DEVELOPMENT MVP</p><h3 id="presenceiq-title">PresenceIQ</h3><p>Building an uncertainty-aware classroom and workplace observation platform using person detection, temporal tracking, human review and auditable session reports.</p><ul><li>YOLO11n</li><li>ByteTrack</li><li>React</li><li>Spring Boot</li><li>MongoDB</li><li>FastAPI</li></ul><div class="project-links"><a href="https://github.com/AzizulHakim00/PresenceIQ" target="_blank" rel="noreferrer">GitHub ↗</a></div></div>
                 </article>
-                <article class="project-card reveal" data-category="ai" data-project-stage="upcoming" data-project-slug="careerpilot-ai">
+                <article class="project-card reveal" data-category="ai" data-project-stage="upcoming" data-project-slug="careerpilot-ai" hidden>
                     <figure class="project-gallery" data-gallery><img class="active" src="/assets/images/projects/careerpilot-ai/gallery-01.webp" alt="CareerPilot home and sample career dossier" loading="lazy" decoding="async"><img data-src="/assets/images/projects/careerpilot-ai/gallery-02.webp" alt="90-day career roadmap" loading="lazy" decoding="async"><img data-src="/assets/images/projects/careerpilot-ai/gallery-03.webp" alt="Job match and evidence review" loading="lazy" decoding="async"><img data-src="/assets/images/projects/careerpilot-ai/gallery-04.webp" alt="Workspace command menu" loading="lazy" decoding="async"><img data-src="/assets/images/projects/careerpilot-ai/gallery-05.webp" alt="Resume achievement rewrite workspace" loading="lazy" decoding="async"><div class="gallery-controls"><button type="button" data-prev aria-label="Previous CareerPilot AI screenshot">←</button><b aria-live="polite">1 / 5</b><button type="button" data-next aria-label="Next CareerPilot AI screenshot">→</button></div></figure>
                     <div class="project-body"><p class="project-type">EXPLAINABLE CAREER TOOLS</p><h3>CareerPilot AI</h3><p>Review a résumé, spot skill gaps, and build a 90-day job search plan.</p><ul><li>JavaScript</li><li>Cloudflare Workers</li><li>D1</li></ul><div class="project-links"><a href="https://github.com/AzizulHakim00/CareerPilot-AI" target="_blank" rel="noreferrer">GitHub ↗</a></div></div>
                 </article>
-                <article class="project-card reveal" data-category="ai" data-project-stage="upcoming" data-project-slug="civiclens-ai">
+                <article class="project-card reveal" data-category="ai" data-project-stage="upcoming" data-project-slug="civiclens-ai" hidden>
                     <figure class="project-gallery" data-gallery><img class="active" src="/assets/images/projects/civiclens-ai/gallery-01.webp" alt="Road hazard dashboard and map" loading="lazy" decoding="async"><img data-src="/assets/images/projects/civiclens-ai/gallery-02.webp" alt="Hazard reports and evidence details" loading="lazy" decoding="async"><img data-src="/assets/images/projects/civiclens-ai/gallery-03.webp" alt="New road hazard report" loading="lazy" decoding="async"><img data-src="/assets/images/projects/civiclens-ai/gallery-04.webp" alt="Dhaka mobility analytics" loading="lazy" decoding="async"><img data-src="/assets/images/projects/civiclens-ai/gallery-05.webp" alt="CivicLens command menu" loading="lazy" decoding="async"><div class="gallery-controls"><button type="button" data-prev aria-label="Previous CivicLens AI screenshot">←</button><b aria-live="polite">1 / 5</b><button type="button" data-next aria-label="Next CivicLens AI screenshot">→</button></div></figure>
                     <div class="project-body"><p class="project-type">GEOSPATIAL HAZARD REPORTING</p><h3>CivicLens AI</h3><p>Report road hazards with photos and map locations. The demo uses rule-based inference.</p><ul><li>TypeScript</li><li>Cloudflare Workers</li><li>D1</li><li>FastAPI</li><li>ONNX</li></ul><div class="project-links"><a href="https://github.com/AzizulHakim00/CivicLens-AI" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://civiclens-ai.mdomor01815.workers.dev/" target="_blank" rel="noreferrer">Public demo ↗</a></div></div>
                 </article>
             </div>
+            <div class="upcoming-more-wrap"><button type="button" class="button button-dark" id="upcoming-show-more" aria-controls="upcoming-projects" aria-expanded="false">Show 3 more upcoming projects</button></div>
             <p id="project-filter-status" role="status" hidden></p>
         </div>
     </section>
@@ -322,7 +323,7 @@
                 <p class="eyebrow"><span>05</span> RESEARCH</p>
                 <h2>Conference papers and <em>research projects.</em></h2>
             </div>
-            <p class="research-focus-copy">Conference papers are organized by decision status. My current IEEE Access-targeted manuscript is showcased separately as work in revision, not as a published or accepted journal article.</p>
+            <p class="research-focus-copy">Conference papers are organized by decision status. My IEEE Access-targeted manuscript is showcased separately, alongside my pixelated antenna and dataset research.</p>
             <div class="portfolio-paper-stats" aria-label="Conference paper counts">
                 <span><strong data-paper-count="all">9</strong> conference papers</span>
                 <span><strong data-paper-count="accepted">6</strong> accepted</span>
@@ -449,8 +450,8 @@
                 <article class="paper-card other-research research-project access-research" id="mori-ckd">
                     <div class="research-project-copy">
                         <p class="research-work-status">IEEE ACCESS TARGET · MANUSCRIPT UNDER REVISION</p>
-                        <h4>MORI — CKD-Related Clinical Classification</h4>
-                        <p>Investigating robust machine learning for CKD-related classification using NHANES clinical data, with missing-data analysis, calibration and temporal-cohort evaluation. The single-exam outcome does not establish persistent or incident CKD.</p>
+                        <h4>Clinical-Role Representation Learning for Renal Abnormality Assessment: A Systematic Study of Robustness, Generalization, and Interpretability</h4>
+                        <p>Comparing clinical-role representations and conventional machine learning on NHANES renal-abnormality data, with repeated validation, chronological generalization, feature-availability stress tests and explanation-fidelity audits. The cross-sectional phenotype does not establish persistent CKD.</p>
                         <div class="access-metrics" aria-label="Development cross-validation experiment">
                             <div><strong>20</strong><span>Models evaluated</span></div>
                             <div><strong>25</strong><span>Validation folds</span></div>
@@ -459,6 +460,29 @@
                         <p class="research-note">Development cross-validation figures; manuscript revision and further validation are ongoing. No journal acceptance or publication is claimed.</p>
                     </div>
                     <figure class="research-project-media access-concept-media"><img src="/assets/images/concepts/mori-ckd.svg?v=photo-1" alt="Concept illustration of clinical data, model comparison, missingness and kidney-related classification" width="960" height="540" loading="lazy" decoding="async"><figcaption>Concept illustration · not experimental results</figcaption></figure>
+                </article>
+            </div>
+            <h3 class="other-research-heading" id="previous-research">Research projects</h3>
+            <div class="paper-groups research-projects" aria-labelledby="previous-research">
+                <article class="paper-card other-research research-project" id="pixelated-antenna">
+                    <div class="research-project-copy">
+                        <h4>BPSO-Optimized Pixelated Antenna Design for Sub-6 GHz 5G Applications</h4>
+                        <p>Optimizing a pixelated 5G antenna with binary particle swarm optimization and CST simulations.</p>
+                    </div>
+                    <figure class="research-project-media">
+                        <img src="/assets/images/research/bpso-methodology.webp" alt="Pixelated antenna workflow showing CST simulation, surrogate training, binary particle swarm optimization, and CST validation" width="1320" height="738" loading="lazy" decoding="async">
+                    </figure>
+                    <div class="paper-links research-project-links"><a href="/assets/images/research/bpso-methodology.webp" target="_blank" rel="noreferrer">View full-size methodology ↗</a></div>
+                </article>
+                <article class="paper-card other-research research-project" id="dhaka-street-plastic">
+                    <div class="research-project-copy">
+                        <h4>DhakaStreetPlastic</h4>
+                        <p>A street image dataset for detecting plastic and polythene litter in Dhaka across four weather and lighting conditions.</p>
+                    </div>
+                    <figure class="research-project-media research-gallery" data-gallery aria-label="DhakaStreetPlastic sample images">
+                        <img class="active" src="/assets/images/research/dhaka-street-plastic/02-sunny.webp" alt="Sunny-day dataset samples" loading="lazy"><img src="/assets/images/research/dhaka-street-plastic/03-cloudy.webp" alt="Cloudy-day dataset samples" loading="lazy"><img src="/assets/images/research/dhaka-street-plastic/04-rainy.webp" alt="Rainy-day dataset samples" loading="lazy"><img src="/assets/images/research/dhaka-street-plastic/05-night.webp" alt="Night-time dataset samples" loading="lazy"><div class="gallery-controls"><button type="button" data-prev aria-label="Previous dataset image">←</button><b>1 / 4</b><button type="button" data-next aria-label="Next dataset image">→</button></div>
+                    </figure>
+                    <div class="paper-links research-project-links"><a href="https://github.com/AzizulHakim00" target="_blank" rel="noreferrer">GitHub profile ↗</a></div>
                 </article>
             </div>
         </div>
