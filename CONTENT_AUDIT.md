@@ -41,3 +41,7 @@ This audit records how earlier portfolio-related archives were handled. The Nove
 - `DhakaStreetPlastic_Final_With_Generated_Metrics.docx`: its supplied rainy, night, cloudy, sunny and directory-structure visuals are presented in a responsive gallery. The full report is excluded from deployable assets.
 - TyphoDx/SeroBCT and the previous GRAFTS + TabFGT archive are not presented in the current research section.
 - `Assmtha(1).zip`: the supplied file is empty (0 bytes), so no technical claim or fabricated project was created from it.
+
+## Active work refresh — 30 November 2026
+
+Added active development cards for AquaMapper, Bangla Voice Bookkeeper, Bangla Handwritten Answer Assessment Assistant and PresenceIQ; AgenticSL is in Learning Modules & Exploration. Research project cards distinguish initial experimental findings and ongoing work from conference acceptance. No new manuscripts, screenshots or binary CV downloads were published. AquaMapping is an empty public repository at inspection; the link is labeled setup pending. Existing conference decisions remain unchanged.

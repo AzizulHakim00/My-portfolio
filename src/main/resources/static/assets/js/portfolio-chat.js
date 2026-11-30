@@ -59,7 +59,7 @@
     const studies = every("#research .other-research").map((card) => ({
         title: textOf(card, "h4, summary"),
         text: textOf(card, "p"),
-        tags: card.id === "pixelated-antenna" ? "BPSO binary particle swarm optimization CST antenna methodology research workflow" : "Dhaka public dataset street plastic litter",
+        tags: card.id === "pixelated-antenna" ? "BPSO binary particle swarm optimization CST antenna methodology research workflow" : card.id.replace(/-/g, " "),
         links: [siteLink("View research project", "#" + card.id)]
     }));
 
@@ -196,7 +196,7 @@
 
         if (/\b(learning|tutorial|modules?|workshops?)\b/.test(query)) {
             const learning = projects.filter((item) => item.stage === "learning");
-            return answer("Try the CPU Scheduling Visualizer to compare algorithms, or explore the DVWA Security Casebook for authorized web security labs.", [...learning.flatMap((item) => item.links), siteLink("Learning modules", "#learning")]);
+            return answer("Explore AgenticSL for agentic AI learning, the CPU Scheduling Visualizer for algorithm comparisons, or the DVWA Security Casebook for authorized web security labs.", [...learning.flatMap((item) => item.links), siteLink("Learning modules", "#learning")]);
         }
 
         if (/\b(background|education|university|gpa|cgpa|semester|degree|studies)\b/.test(query) || /\bwho (?:is|are)\b/.test(query)) {
@@ -209,9 +209,9 @@
             return answer("Some of Azizul’s tools include " + tags.join(", ") + ". His skills section also covers machine learning, deployment, cybersecurity, and RF design.", [siteLink("Technical skills", "#skills")]);
         }
 
-        if (/\b(projects?|built|portfolio|applications?|featured|upcoming)\b/.test(query)) {
-            const upcoming = /\bupcoming\b/.test(query);
-            const picks = projects.filter((item) => item.stage === (upcoming ? "upcoming" : "featured")).slice(0, 3);
+        if (/\b(projects?|built|portfolio|applications?|featured|upcoming|ongoing)\b/.test(query)) {
+            const upcoming = /\b(upcoming|ongoing|active|development)\b/.test(query);
+            const picks = projects.filter((item) => item.stage === (upcoming ? "upcoming" : "featured")).slice(0, upcoming ? 6 : 3);
             return answer((upcoming ? "The upcoming projects include " : "A few featured projects are ") + picks.map((item) => item.title).join(", ") + ".", [...picks.flatMap((item) => item.links), siteLink("All projects", "#projects")]);
         }
 

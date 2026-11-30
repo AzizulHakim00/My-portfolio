@@ -25,7 +25,7 @@ The dashboard-style terminal, statistics blocks, capability map, live repository
 - **CreatorOS Studio** — content planning, editing, publishing, and analytics
 - **Ase Naki?** — community utility status reporting
 
-The homepage also includes more projects behind an expandable gallery and a pair of upcoming projects, CareerPilot AI and CivicLens AI. The research section links to conference venues and identifies the latest verified submission status.
+The homepage also includes more projects behind an expandable gallery. Upcoming and active-development projects include AquaMapper, Bangla Voice Bookkeeper, Bangla Handwritten Answer Assessment Assistant, PresenceIQ, CareerPilot AI and CivicLens AI. AgenticSL appears in Learning Modules & Exploration. The research section distinguishes conference decisions from ongoing MORI, classroom vision, antenna, THz sensor and trustworthy clinical AI studies, plus literature-review work.
 
 ## Dedicated project case studies
 
@@ -48,7 +48,7 @@ Each case study includes architecture, screenshots, challenges, results and plan
 - GitHub Actions checks for JavaScript syntax, Spring tests and Lighthouse quality thresholds
 - One shared homepage source for Spring Boot and Vercel
 
-The portfolio intentionally contains no tutor, teacher, teaching, employment, professional-experience or CGPA claims.
+The portfolio avoids unsupported employment and professional-experience claims. The homepage includes the supplied undergraduate semester and CGPA; research metrics are scoped to their experimental settings.
 
 ## Run locally
 

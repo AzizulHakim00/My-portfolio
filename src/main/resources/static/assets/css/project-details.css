@@ -8,3 +8,7 @@
 .brand-copy small{display:none!important}
 @media(max-width:1150px){.brand{height:52px!important;gap:9px!important}.brand-copy strong{font-size:18px!important}}
 @media(max-width:650px){.brand{height:48px!important;gap:7px!important}.brand-copy strong{font-size:13px!important;letter-spacing:-.02em!important}}
+
+/* Text-first active projects have no fabricated screenshots. */
+.project-details-text-only .project-details-layout { grid-template-columns: minmax(0, 1fr); }
+.project-details-text-only .project-details-visual { display: none; }

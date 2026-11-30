@@ -19,7 +19,7 @@
   addStyle("/assets/css/upgrade.css?v=20261116-portfolio");
   addScript("/assets/js/upgrade.js?v=20261116-portfolio");
 
-  addStyle("/assets/css/project-details.css?v=single-logo-1");
+  addStyle("/assets/css/project-details.css?v=20261130-work");
 
   const cards = [...document.querySelectorAll(".project-card[data-category]")];
   const modal = document.createElement("dialog");
@@ -39,6 +39,11 @@
   let returnFocus = null;
 
   const highlights = {
+    "AquaMapper": ["Dashboard and three water-quality map outputs tested with sample data","Planned pH, relative turbidity and temperature sensing with GPS tagging","Physical boat, calibration and field validation are pending"],
+    "Bangla Voice Bookkeeper": ["Review and confirm speech-filled transaction fields before recording","Sales and expense totals in a responsive dashboard","Durable storage and speech reliability testing are pending"],
+    "Bangla Handwritten Answer Assessment Assistant": ["Separate teacher, marker and moderator workflows","Versioned rubrics and human verification of OCR text","Bangla handwriting recognition and end-to-end reliability remain under refinement"],
+    "PresenceIQ": ["Five-window temporal observation and CSV reporting","Human review of uncertain observations; track IDs are not personal identities","Tracking validation and production privacy/security hardening remain pending"],
+    "AgenticSL — Agentic AI Learning Hub": ["120 interactive visual lectures and 16 academic modules documented","Private learning progress, quizzes and GitHub-based submission review","Exploring planning, tool use, RAG, multimodal agents and evaluation; simulations are educational, not live agents"],
     "BusBD Intelligence": ["PostgreSQL persistence and Flyway migrations","Redis-compatible seat locking and idempotent booking","Signed QR ticket verification and mock payments","Live GPS tracking and a journey planner with fare, time, and carbon estimates"],
     "JerseySee": ["JWT authentication with customer and staff roles","Product variants and SKU-level inventory","Transaction-aware Caffeine cache and optional Cloudinary uploads","Simulated checkout and payment workflows"],
     "Food Mobo Chain": ["Spring Security with JWT cookies and CSRF protection","Spring Data MongoDB and a cached public catalog","Server-signed Cloudinary image upload support","Render staging with a MongoDB readiness endpoint"],
@@ -68,6 +73,7 @@
   };
 
   const show = (requested) => {
+    if (!images.length) return;
     imageIndex = (requested + images.length) % images.length;
     stage.src = images[imageIndex].src;
     stage.alt = images[imageIndex].alt || `${modalTitle.textContent} screenshot ${imageIndex + 1}`;
@@ -85,7 +91,8 @@
     const technologies = [...card.querySelectorAll(".project-body li")].map((item) => item.textContent.trim());
     const links = [...card.querySelectorAll(".project-links a")];
     images = [...card.querySelectorAll("figure img")].map((image) => ({ src: image.dataset.src || image.currentSrc || image.src, alt: image.alt }));
-    if (!images.length) images = [{ src: "/assets/images/projects/project-fallback.svg", alt: `${name} project visual` }];
+    modal.classList.toggle("project-details-text-only", !images.length);
+    if (!images.length) { stage.removeAttribute("src"); stage.alt = ""; }
 
     q("[data-type]").textContent = type;
     modalTitle.textContent = name;
@@ -106,7 +113,7 @@
       return button;
     }));
     imageIndex = 0;
-    show(0);
+    if (images.length) show(0);
     modal.showModal();
     document.body.classList.add("project-details-open");
     q(".project-details-close").focus();
