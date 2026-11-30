@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/style.css?v=emerald-20261201-research-grid" th:href="@{/assets/css/style.css(v='emerald-20261201-research-grid')}">
+    <link rel="stylesheet" href="/assets/css/style.css?v=emerald-20261201-compact-research" th:href="@{/assets/css/style.css(v='emerald-20261201-compact-research')}">
     <script defer src="/assets/js/app.js?v=motion-20261201" th:src="@{/assets/js/app.js(v='motion-20261201')}"></script>
     <script defer src="/assets/js/gallery-transition.js?v=20261201-motion"></script>
     <script defer src="/assets/js/project-details.js?v=20261201-motion"></script>
@@ -449,10 +449,11 @@
             <h3 class="other-research-heading" id="working-research">Research projects</h3>
             <div class="paper-groups research-projects research-projects-unified" aria-labelledby="working-research">
                 <article class="paper-card other-research research-project access-research" id="mori-ckd">
+                    <figure class="research-project-media access-concept-media"><img src="/assets/images/concepts/mori-ckd.svg?v=photo-1" alt="Concept illustration of clinical data, model comparison, missingness and kidney-related classification" width="960" height="540" loading="lazy" decoding="async"><figcaption>Concept illustration · not experimental results</figcaption></figure>
                     <div class="research-project-copy">
                         <p class="research-work-status">IEEE ACCESS TARGET · MANUSCRIPT UNDER REVISION</p>
                         <h4>Clinical-Role Representation Learning for Renal Abnormality Assessment: A Systematic Study of Robustness, Generalization, and Interpretability</h4>
-                        <p>Comparing clinical-role learning and conventional models on NHANES renal-abnormality data, with robustness, temporal generalization and interpretability evaluations.</p>
+                        <p>NHANES-based evaluation of clinical-role learning, robustness, temporal generalization and interpretability.</p>
                         <details><summary>Research details</summary>
                         <div class="paper-detail"><p>The cross-sectional phenotype does not establish persistent CKD. Evaluation includes repeated validation, feature-availability stress tests and explanation-fidelity audits.</p></div>
                         <div class="access-metrics" aria-label="Development cross-validation experiment">
@@ -463,28 +464,27 @@
                         <p class="research-note">Development cross-validation figures; manuscript revision and further validation are ongoing. No journal acceptance or publication is claimed.</p>
                         </details>
                     </div>
-                    <figure class="research-project-media access-concept-media"><img src="/assets/images/concepts/mori-ckd.svg?v=photo-1" alt="Concept illustration of clinical data, model comparison, missingness and kidney-related classification" width="960" height="540" loading="lazy" decoding="async"><figcaption>Concept illustration · not experimental results</figcaption></figure>
                     <div class="paper-links research-project-links"><a href="/assets/images/concepts/mori-ckd.svg?v=photo-1" target="_blank" rel="noreferrer">View full-size illustration ↗</a></div>
                 </article>
 
                 <article class="paper-card other-research research-project" id="pixelated-antenna">
+                    <figure class="research-project-media">
+                        <img src="/assets/images/research/bpso-methodology.webp" alt="Pixelated antenna workflow showing CST simulation, surrogate training, binary particle swarm optimization, and CST validation" width="1320" height="738" loading="lazy" decoding="async">
+                    </figure>
                     <div class="research-project-copy">
                         <h4>BPSO-Optimized Pixelated Antenna Design for Sub-6 GHz 5G Applications</h4>
                         <p>Optimizing a pixelated 5G antenna with binary particle swarm optimization and CST simulations.</p>
                     </div>
-                    <figure class="research-project-media">
-                        <img src="/assets/images/research/bpso-methodology.webp" alt="Pixelated antenna workflow showing CST simulation, surrogate training, binary particle swarm optimization, and CST validation" width="1320" height="738" loading="lazy" decoding="async">
-                    </figure>
                     <div class="paper-links research-project-links"><a href="/assets/images/research/bpso-methodology.webp" target="_blank" rel="noreferrer">View full-size methodology ↗</a></div>
                 </article>
                 <article class="paper-card other-research research-project" id="dhaka-street-plastic">
+                    <figure class="research-project-media research-gallery" data-gallery aria-label="DhakaStreetPlastic sample images">
+                        <img class="active" src="/assets/images/research/dhaka-street-plastic/02-sunny.webp" alt="Sunny-day dataset samples" loading="lazy"><img src="/assets/images/research/dhaka-street-plastic/03-cloudy.webp" alt="Cloudy-day dataset samples" loading="lazy"><img src="/assets/images/research/dhaka-street-plastic/04-rainy.webp" alt="Rainy-day dataset samples" loading="lazy"><img src="/assets/images/research/dhaka-street-plastic/05-night.webp" alt="Night-time dataset samples" loading="lazy"><div class="gallery-controls"><button type="button" data-prev aria-label="Previous dataset image">←</button><b>1 / 4</b><button type="button" data-next aria-label="Next dataset image">→</button></div>
+                    </figure>
                     <div class="research-project-copy">
                         <h4>DhakaStreetPlastic</h4>
                         <p>A street image dataset for detecting plastic and polythene litter in Dhaka across four weather and lighting conditions.</p>
                     </div>
-                    <figure class="research-project-media research-gallery" data-gallery aria-label="DhakaStreetPlastic sample images">
-                        <img class="active" src="/assets/images/research/dhaka-street-plastic/02-sunny.webp" alt="Sunny-day dataset samples" loading="lazy"><img src="/assets/images/research/dhaka-street-plastic/03-cloudy.webp" alt="Cloudy-day dataset samples" loading="lazy"><img src="/assets/images/research/dhaka-street-plastic/04-rainy.webp" alt="Rainy-day dataset samples" loading="lazy"><img src="/assets/images/research/dhaka-street-plastic/05-night.webp" alt="Night-time dataset samples" loading="lazy"><div class="gallery-controls"><button type="button" data-prev aria-label="Previous dataset image">←</button><b>1 / 4</b><button type="button" data-next aria-label="Next dataset image">→</button></div>
-                    </figure>
                     <div class="paper-links research-project-links"><a href="https://github.com/AzizulHakim00" target="_blank" rel="noreferrer">GitHub profile ↗</a></div>
                 </article>
             </div>
