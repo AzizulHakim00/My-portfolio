@@ -177,7 +177,8 @@
         let nextIndex = (activeIndex + 1) % slides.length;
         let timer;
         const failed = new Set();
-        const interval = 3000 + (galleryIndex % 3) * 250;
+        const interval = 3600 + (galleryIndex % 3) * 250;
+        let transitionCleanup = null;
         const refreshToggle = () => {
             toggle.textContent = paused ? "▶" : "Ⅱ";
             toggle.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
@@ -190,6 +191,12 @@
             if (slide.dataset.src && !slide.hasAttribute("src")) slide.src = slide.dataset.src;
         };
         const activate = index => {
+            if (transitionCleanup) transitionCleanup();
+            const outgoing = slides[activeIndex];
+            const incoming = slides[index];
+            const animated = index !== activeIndex && !reducedMotion && typeof incoming.animate === "function" && typeof outgoing.animate === "function";
+            // Retain the previous image beneath the incoming image throughout the transition.
+            if (animated) outgoing.classList.add("gallery-outgoing");
             activeIndex = index;
             slides.forEach((slide, i) => {
                 slide.classList.toggle("active", i === index);
@@ -197,6 +204,20 @@
             });
             if (counter) counter.textContent = `${index + 1} / ${slides.length}`;
             nextIndex = (index + 1) % slides.length;
+            if (animated) {
+                const options = {duration: 1050, easing: "cubic-bezier(.22,.61,.36,1)", fill: "both"};
+                const enter = incoming.animate([{opacity:0,transform:"translate3d(13%,0,0)"},{opacity:1,transform:"translate3d(0,0,0)"}],options);
+                const exit = outgoing.animate([{opacity:1,transform:"translate3d(0,0,0)"},{opacity:1,transform:"translate3d(-8%,0,0)"}],options);
+                const finish = () => {
+                    enter.onfinish = null;
+                    enter.cancel();
+                    exit.cancel();
+                    outgoing.classList.remove("gallery-outgoing");
+                    transitionCleanup = null;
+                };
+                transitionCleanup = finish;
+                enter.onfinish = finish;
+            }
         };
         const inViewport = () => {
             if (document.hidden || gallery.closest("[hidden]") || document.querySelector(".project-details-modal[open]")) return false;

@@ -19,7 +19,7 @@
   addStyle("/assets/css/upgrade.css?v=20261116-portfolio");
   addScript("/assets/js/upgrade.js?v=20261116-portfolio");
 
-  addStyle("/assets/css/project-details.css?v=20261201-autoplay");
+  addStyle("/assets/css/project-details.css?v=20261201-motion");
 
   const cards = [...document.querySelectorAll(".project-card[data-category]")];
   const modal = document.createElement("dialog");
@@ -29,6 +29,7 @@
 
   const q = (selector) => modal.querySelector(selector);
   const stage = q(".project-details-stage img");
+  const stageTransition = window.portfolioImageTransition(stage);
   const thumbs = q(".project-details-thumbs");
   const counter = q(".project-details-gallery-controls b");
   const previous = q("[data-prev]");
@@ -49,7 +50,7 @@
     play.textContent = paused ? "▶" : "Ⅱ";
     play.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
     if (!modal.open || paused || images.length < 2 || document.hidden) return;
-    timer = window.setTimeout(() => { show(imageIndex + 1); schedule(); }, 3000);
+    timer = window.setTimeout(() => { show(imageIndex + 1); schedule(); }, 3600);
   };
   play.addEventListener("click", () => { paused = !paused; schedule(); });
   document.addEventListener("visibilitychange", schedule);
@@ -91,9 +92,7 @@
   const show = (requested) => {
     if (!images.length) return;
     imageIndex = (requested + images.length) % images.length;
-    stage.src = images[imageIndex].src;
-    stage.alt = images[imageIndex].alt || `${modalTitle.textContent} visual ${imageIndex + 1}`;
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && stage.animate) stage.animate([{opacity:.35},{opacity:1}], {duration:450,easing:"ease-out"});
+    stageTransition.show(images[imageIndex].src, images[imageIndex].alt || `${modalTitle.textContent} visual ${imageIndex + 1}`, !modal.open);
     counter.textContent = `${imageIndex + 1} / ${images.length}`;
     previous.hidden = images.length < 2;
     next.hidden = images.length < 2;
@@ -101,6 +100,7 @@
   };
 
   const open = (card, trigger) => {
+    stageTransition.reset();
     returnFocus = trigger;
     const name = card.querySelector(".project-body h3")?.textContent.trim() || "Project details";
     const type = card.querySelector(".project-type")?.textContent.trim() || "Portfolio project";
@@ -159,7 +159,7 @@
 
   previous.addEventListener("click", () => show(imageIndex - 1));
   next.addEventListener("click", () => show(imageIndex + 1));
-  const close = () => { window.clearTimeout(timer); modal.close(); document.body.classList.remove("project-details-open"); returnFocus?.focus(); document.dispatchEvent(new Event("portfolio-gallery-refresh")); };
+  const close = () => { window.clearTimeout(timer); stageTransition.reset(); modal.close(); document.body.classList.remove("project-details-open"); returnFocus?.focus(); document.dispatchEvent(new Event("portfolio-gallery-refresh")); };
   q(".project-details-close").addEventListener("click", close);
   modal.addEventListener("click", (event) => { if (event.target === modal) close(); });
   modal.addEventListener("cancel", (event) => { event.preventDefault(); close(); });

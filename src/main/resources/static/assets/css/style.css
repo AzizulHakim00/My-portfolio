@@ -877,6 +877,14 @@ button { color: inherit; }
 .gallery-autoplay .gallery-controls { gap: 5px; padding: 3px 5px; right: 9px; bottom: 9px; background: rgba(6,23,19,.72); border-radius: 20px; }
 .gallery-autoplay .gallery-controls b { min-width: 32px; font-size: 10px; }
 .gallery-autoplay .gallery-controls .gallery-play-toggle { width: 24px; height: 24px; font-size: 12px; }
-.gallery-autoplay > img { transition: opacity .65s ease, transform .9s ease; }
-.gallery-autoplay > img.active { z-index: 1; }
+/* Explicit overlapping layers avoid the old z-index pop when active changes. */
+.project-card .gallery-autoplay > img, .research-gallery.gallery-autoplay > img {
+    opacity: 0; transform: none; transition: none !important; z-index: 0;
+    background: inherit; backface-visibility: hidden;
+}
+.project-card .gallery-autoplay > img.gallery-outgoing, .research-gallery.gallery-autoplay > img.gallery-outgoing { opacity: 1; z-index: 1; }
+.project-card .gallery-autoplay > img.active, .research-gallery.gallery-autoplay > img.active { opacity: 1; z-index: 2; }
+.gallery-autoplay { overflow: hidden; }
 @media(prefers-reduced-motion: reduce) { .gallery-autoplay > img { transition: none !important; } }
+
+.project-card:hover .gallery-autoplay > img.active, .project-card:hover .gallery-autoplay > img.gallery-outgoing { transform: none; }

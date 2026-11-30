@@ -5,7 +5,7 @@ const source = fs.readFileSync("src/main/resources/static/assets/js/app.js", "ut
 const start = source.indexOf('    document.querySelectorAll("[data-gallery]").forEach');
 const end = source.indexOf("    const papers =", start);
 assert.ok(start >= 0 && end > start);
-function harness(reducedMotion=false) {
+function harness(reducedMotion=false, motion=false) {
   let hidden=false, visible=true, seq=0;
   const intervals=new Map();
   const attrs=()=>({ setAttribute(){}, classList:{ toggle(){}, add(){} } });
@@ -17,7 +17,13 @@ function harness(reducedMotion=false) {
     classList:{contains:()=>active,toggle(name,on){this.active=on;}},
   });
   const slides=[slide(true,false),slide(false,true),slide(false,true)];
-  for (const s of slides) s.classList.toggle=(name,on)=>{s.active=on;};
+  const motions=[];
+  for (const s of slides) {
+    s.classList.toggle=(name,on)=>{s.active=on;};
+    s.classList.add=name=>{s.outgoing=name==="gallery-outgoing";};
+    s.classList.remove=()=>{s.outgoing=false;};
+    if(motion)s.animate=(frames,options)=>{const a={frames,options,cancel(){this.cancelled=true;}};motions.push(a);return a;};
+  }
   const counter={...attrs(),textContent:""};
   const button={...attrs(),addEventListener(name,fn){this[name]=fn;}};
   let removed=0;
@@ -28,7 +34,7 @@ function harness(reducedMotion=false) {
   vm.runInNewContext(source.slice(start,end),{document,window,reducedMotion,Set,Math});
   const tick=()=>[...intervals.values()].forEach(fn=>fn());
   const ready=(i)=>{slides[i].complete=true;slides[i].naturalWidth=100;slides[i].listeners.load?.();};
-  return {slides,counter,button,tick,ready,intervals,setVisible:v=>visible=v,setHidden:v=>hidden=v,removed:()=>removed};
+  return {slides,counter,button,tick,ready,intervals,motions,setVisible:v=>visible=v,setHidden:v=>hidden=v,removed:()=>removed};
 }
 const h=harness();
 assert.equal(h.counter.textContent,"1 / 3");
@@ -49,4 +55,14 @@ h.setHidden(false);h.tick();assert.equal(h.counter.textContent,"2 / 3");
 h.button.click();h.tick();assert.equal(h.counter.textContent,"2 / 3");
 h.button.click();h.tick();assert.equal(h.counter.textContent,"3 / 3");
 assert.equal(harness(true).intervals.size,0,"Reduced-motion defaults to paused");
-console.log("Autoplay regression checks passed");
+const m=harness(false,true);
+m.tick();m.ready(1);
+assert.equal(m.motions.length,2,"Both frames animate together");
+assert.equal(m.slides[0].outgoing,true,"Previous frame stays on screen");
+assert.equal(m.motions[0].options.duration,1050);
+assert.equal(m.motions[0].frames[0].opacity,0);
+assert.equal(m.motions[1].frames[1].opacity,1);
+m.motions[0].onfinish();
+assert.equal(m.slides[0].outgoing,false,"Old layer is removed only on completion");
+assert.ok(m.motions.every(a=>a.cancelled));
+console.log("Autoplay and layered transition regression checks passed");

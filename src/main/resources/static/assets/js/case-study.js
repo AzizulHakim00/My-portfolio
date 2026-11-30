@@ -56,12 +56,11 @@
   const gallery = document.querySelector('[data-gallery]');
   gallery.innerHTML = data.images.map((src, index) => `<button type="button" class="${index === 0 ? "active" : ""}" aria-label="Show screenshot ${index + 1}"><img src="${src}" alt="" loading="${index === 0 ? "eager" : "lazy"}"></button>`).join("");
   const stage = document.querySelector('[data-stage]');
+  const stageTransition = window.portfolioImageTransition(stage);
   let imageIndex = 0;
   const show = (index) => {
     imageIndex = (index + data.images.length) % data.images.length;
-    stage.src = data.images[imageIndex];
-    stage.alt = altFor(imageIndex);
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && stage.animate) stage.animate([{opacity:.35},{opacity:1}], {duration:450,easing:"ease-out"});
+    stageTransition.show(data.images[imageIndex], altFor(imageIndex));
     document.querySelector('[data-counter]').textContent = `${imageIndex + 1} / ${data.images.length}`;
     [...gallery.children].forEach((button, i) => button.classList.toggle("active", i === imageIndex));
   };
@@ -83,7 +82,7 @@
     toggle.textContent = paused ? "▶" : "Ⅱ";
     toggle.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
     if (paused || !visible || document.hidden || data.images.length < 2) return;
-    timer = window.setTimeout(() => { show(imageIndex + 1); schedule(); }, 3000);
+    timer = window.setTimeout(() => { show(imageIndex + 1); schedule(); }, 3600);
   };
   toggle.addEventListener("click", () => { paused = !paused; schedule(); });
   document.addEventListener("visibilitychange", schedule);
