@@ -59,7 +59,7 @@
     const studies = every("#research .other-research").map((card) => ({
         title: textOf(card, "h4, summary"),
         text: textOf(card, ".research-project-copy p:not(.research-work-status)") || textOf(card, "p"),
-        tags: card.id === "pixelated-antenna" ? "BPSO binary particle swarm optimization CST antenna methodology research workflow" : card.id.replace(/-/g, " "),
+        tags: "MORI IEEE Access NHANES missingness calibration CKD clinical classification",
         links: [siteLink("View research project", "#" + card.id)]
     }));
 
