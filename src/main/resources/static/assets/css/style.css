@@ -889,11 +889,10 @@ button { color: inherit; }
 
 .project-card:hover .gallery-autoplay > img.active, .project-card:hover .gallery-autoplay > img.gallery-outgoing { transform: none; }
 
-/* Compact image-first research cards. Natural heights avoid stretching short cards
-   to match the longer journal title or expanded manuscript details. */
+/* Compact image-first research cards. Equal row heights match the journal card while retaining the image-first layout. */
 .paper-groups.research-projects-unified {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: start;
+    align-items: stretch;
     gap: 14px;
 }
 .research-projects-unified .research-project {
@@ -935,7 +934,7 @@ button { color: inherit; }
 }
 .research-projects-unified .research-project-copy details { margin-top: 7px; }
 .research-projects-unified .research-project-copy summary { font-size: 13px; }
-.research-projects-unified .research-project-links { margin: 0; font-size: 12px; }
+.research-projects-unified .research-project-links { margin: auto 0 0; font-size: 12px; }
 .research-projects-unified .access-metrics { gap: 5px; margin: 10px 0; }
 .research-projects-unified .access-metrics > div { padding: 7px 5px; min-width: 0; }
 .research-projects-unified .access-metrics strong { font-size: 22px; }
@@ -944,3 +943,9 @@ button { color: inherit; }
 .research-projects-unified .research-note { font-size: 12px !important; }
 @media(max-width: 1050px) { .paper-groups.research-projects-unified { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media(max-width: 650px) { .paper-groups.research-projects-unified { grid-template-columns: minmax(0, 1fr); } }
+
+/* All three cards share the tallest card's height on desktop; links sit at the same baseline. */
+@media (min-width: 1051px) {
+    .paper-groups.research-projects-unified { grid-auto-rows: 1fr; }
+    .research-projects-unified .research-project { align-self: stretch; }
+}
