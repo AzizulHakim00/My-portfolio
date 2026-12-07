@@ -141,3 +141,22 @@ The research section records author order, venue, and the documented status of e
 - `src/main/resources/static/assets/js/case-study-data.js`
 - `src/main/resources/static/assets/js/case-study.js`
 Multi-image project cards rotate automatically every 3.6–4.1 seconds with a 1.05-second layered slide and crossfade without clicking or hovering restrictions; a compact pause/play control remains. Quick view and case-study pages also rotate automatically, with optional manual navigation. Offscreen cards do not advance, and reduced-motion preferences are respected. The upcoming project grid initially shows three cards and can be expanded; filters expose all matching cards.
+
+### Ask Omor
+
+The existing portfolio chat now uses public case studies and homepage cards. It handles demos,
+research status, project comparisons, project-category filters, contact, and follow-ups about
+the current project. Context stays in the open chat and is cleared with New chat or a reload.
+No accounts, chat database, or contact submission are used by the assistant.
+
+The Vercel deployment supports optional Groq question routing on `POST /api/ask`. For a preview,
+add `ASK_OMOR_GROQ_KEY` as a sensitive **Preview** variable for this project and redeploy.
+Optionally override `ASK_OMOR_GROQ_MODEL` with a supported Groq model. Use a dedicated key
+with a provider-side usage limit. The endpoint adds a small per-instance burst limit, which is
+not a substitute for a project-wide quota. It sends a question and selected public case-study
+records to Groq, and only accepts a validated case-study ID and answer field back. Displayed
+answers and action links come from the portfolio, not model-generated links. The site still
+answers locally if the key is absent, the AI provider is unavailable, or the API isn't hosted
+(for example on the default Spring Boot deployment).
+
+Run `node --test tests/ask-omor.test.cjs` to test the function and routing with no API key needed.

@@ -10,11 +10,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/style.css?v=emerald-20261201-equal-research" th:href="@{/assets/css/style.css(v='emerald-20261201-equal-research')}">
+    <link rel="stylesheet" href="/assets/css/style.css?v=ask-omor-1" th:href="@{/assets/css/style.css(v='ask-omor-1')}">
     <script defer src="/assets/js/app.js?v=motion-20261201" th:src="@{/assets/js/app.js(v='motion-20261201')}"></script>
     <script defer src="/assets/js/gallery-transition.js?v=20261201-motion"></script>
     <script defer src="/assets/js/project-details.js?v=20261201-motion"></script>
-    <script defer src="/assets/js/portfolio-chat.js?v=20261201-motion"></script>
+    <script defer src="/assets/js/case-study-data.js?v=ask-omor-1"></script>
+    <script defer src="/assets/js/portfolio-chat.js?v=ask-omor-1"></script>
     <link rel="stylesheet" href="/assets/css/aho-intro.css?v=smooth-1" th:href="@{/assets/css/aho-intro.css(v='smooth-1')}">
     <script type="module" src="/assets/js/aho-intro.js?v=smooth-1" th:src="@{/assets/js/aho-intro.js(v='smooth-1')}"></script>
 </head>
@@ -600,31 +601,32 @@
 
 <dialog class="lightbox" id="lightbox"><button type="button" aria-label="Close certificate">×</button><img src="" alt="Certificate preview"></dialog>
 <a class="back-to-top" href="#home" aria-label="Back to top">↑</a>
-<button class="portfolio-chat-launch" type="button" aria-haspopup="dialog" aria-controls="portfolio-chat" hidden><img src="/assets/images/azizul-bot.png" alt="" loading="lazy" width="24" height="24"><span>Ask Azizul Bot</span></button>
+<button class="portfolio-chat-launch" type="button" aria-haspopup="dialog" aria-controls="portfolio-chat" hidden><img src="/assets/images/azizul-bot.png" alt="" loading="lazy" width="24" height="24"><span>Ask Omor</span></button>
 <dialog class="portfolio-chat" id="portfolio-chat" aria-labelledby="portfolio-chat-title">
     <header class="chat-header">
         <img class="chat-avatar" src="/assets/images/azizul-bot.png" alt="" width="44" height="44">
-        <div><h2 id="portfolio-chat-title">Azizul Bot</h2><p>Portfolio guide</p></div>
-        <div class="chat-header-actions"><button class="chat-reset" type="button" hidden>New chat</button><button class="chat-close" type="button" aria-label="Close Azizul Bot">×</button></div>
+        <div><h2 id="portfolio-chat-title">Ask Omor</h2><p>Answers from the portfolio</p></div>
+        <div class="chat-header-actions"><button class="chat-reset" type="button" hidden>New chat</button><button class="chat-close" type="button" aria-label="Close Ask Omor">×</button></div>
     </header>
     <div class="chat-body">
         <div class="chat-intro">
             <h3>What would you like to explore?</h3>
-            <p>Compare projects, find a paper, or tell me where you’d like to go.</p>
+            <p>Explore projects, research, and demos. Answers link to the work they describe.</p>
             <div class="chat-topics">
                 <button type="button" data-chat-question="What projects has Azizul built?"><span>Projects</span></button>
-                <button type="button" data-chat-question="What learning modules can I try?"><span>Learning Modules</span></button>
+                <button type="button" data-chat-question="Show me a live demo"><span>Live demos</span></button>
                 <button type="button" data-chat-question="What research has Azizul done?"><span>Research</span></button>
-                <button type="button" data-chat-question="What is Azizul’s background?"><span>About Azizul</span></button>
+                <button type="button" data-chat-question="How can I contact Azizul?"><span>Contact</span></button>
             </div>
         </div>
         <ol class="chat-messages" role="log" aria-label="Conversation" aria-live="polite"></ol>
         <p class="chat-status" role="status"></p>
         <div class="chat-suggestions" role="group" aria-label="Suggested questions"></div>
+        <small class="chat-scope">Public portfolio only. Please don’t share personal information here.</small>
     </div>
     <form class="chat-composer">
         <label class="visually-hidden" for="portfolio-chat-question">Ask a portfolio question</label>
-        <input id="portfolio-chat-question" type="text" name="question" placeholder="Ask about this portfolio…" maxlength="240" autocomplete="off" required>
+        <input id="portfolio-chat-question" type="text" name="question" placeholder="Ask about a project or research…" maxlength="240" autocomplete="off" required>
         <button type="submit" aria-label="Send question"><img src="/assets/images/icons/tabler/arrow-right.svg" alt="" loading="lazy" width="24" height="24"></button>
     </form>
 </dialog>
