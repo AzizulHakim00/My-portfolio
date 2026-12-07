@@ -1,4 +1,4 @@
-window.PORTFOLIO_CASE_STUDIES = {
+const portfolioCaseStudies = {
   taskflow: {
     eyebrow: "DJANGO · FULL-STACK WEB APPLICATION",
     title: "TaskFlow",
@@ -185,3 +185,5 @@ window.PORTFOLIO_CASE_STUDIES = {
     next: ["Add formal OWASP mapping","Add sanitized executive summaries","Add remediation verification evidence"]
   }
 };
+if (typeof module === "object" && module.exports) module.exports = portfolioCaseStudies;
+if (typeof window !== "undefined") window.PORTFOLIO_CASE_STUDIES = portfolioCaseStudies;
